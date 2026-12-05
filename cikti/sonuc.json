@@ -1,0 +1,2441 @@
+{
+ "oran": {
+  "dar": {
+   "ad": "Iade gostergesi (iptal + tedarik yok + acik iade/degisim talebi)",
+   "siparis": {
+    "pay": 2563,
+    "payda": 99092,
+    "oran": 2.59
+   },
+   "adet": {
+    "pay": 2162,
+    "payda": 112279,
+    "oran": 1.93
+   },
+   "ciro": {
+    "pay": 379828,
+    "payda": 15786204,
+    "oran": 2.41
+   }
+  },
+  "genis": {
+   "ad": "Sorunlu siparis (dar tanim + 1-2 puanli sikayet)",
+   "siparis": {
+    "pay": 15461,
+    "payda": 99092,
+    "oran": 15.6
+   },
+   "adet": {
+    "pay": 19017,
+    "payda": 112279,
+    "oran": 16.94
+   },
+   "ciro": {
+    "pay": 2802177,
+    "payda": 15786204,
+    "oran": 17.75
+   }
+  },
+  "iptal": {
+   "ad": "Yalnizca iptal",
+   "siparis": {
+    "pay": 580,
+    "payda": 99092,
+    "oran": 0.59
+   },
+   "adet": {
+    "pay": 527,
+    "payda": 112279,
+    "oran": 0.47
+   },
+   "ciro": {
+    "pay": 102497,
+    "payda": 15786204,
+    "oran": 0.65
+   }
+  },
+  "tedarik_yok": {
+   "ad": "Yalnizca tedarik edilemeyen",
+   "siparis": {
+    "pay": 602,
+    "payda": 99092,
+    "oran": 0.61
+   },
+   "adet": {
+    "pay": 0,
+    "payda": 112279,
+    "oran": 0.0
+   },
+   "ciro": {
+    "pay": 0,
+    "payda": 15786204,
+    "oran": 0.0
+   }
+  },
+  "iade_talebi": {
+   "ad": "Yalnizca metinde acik iade/degisim talebi",
+   "siparis": {
+    "pay": 1508,
+    "payda": 99092,
+    "oran": 1.52
+   },
+   "adet": {
+    "pay": 1683,
+    "payda": 112279,
+    "oran": 1.5
+   },
+   "ciro": {
+    "pay": 285220,
+    "payda": 15786204,
+    "oran": 1.81
+   }
+  }
+ },
+ "ayrim": {
+  "teslim": {
+   "adet": 96211,
+   "oran": 97.09
+  },
+  "iptal": {
+   "adet": 580,
+   "oran": 0.59
+  },
+  "iptal_sevk_sonrasi": {
+   "adet": 70,
+   "oran": 0.07
+  },
+  "tedarik_yok": {
+   "adet": 602,
+   "oran": 0.61
+  },
+  "akibeti_acik": {
+   "adet": 1699,
+   "oran": 1.71
+  },
+  "kalemsiz": {
+   "adet": 739,
+   "oran": 0.75
+  },
+  "cok_kalemli": {
+   "adet": 9767,
+   "oran": 9.86
+  },
+  "cok_saticili": {
+   "adet": 1274,
+   "oran": 1.29
+  },
+  "mukerrer": {
+   "adet": 142,
+   "oran": 0.14
+  },
+  "metinli": {
+   "adet": 43052,
+   "oran": 43.45
+  },
+  "neden_belirtilmemis": {
+   "adet": 3669,
+   "oran": 3.7
+  },
+  "mukerrer_sorunlu_oran": 16.2,
+  "tekil_sorunlu_oran": 15.6
+ },
+ "kategori": [
+  {
+   "kategori": "office_furniture",
+   "siparis": 1259,
+   "sorunlu": 294,
+   "iade": 36,
+   "ciro": 339813.94,
+   "ort_tutar": 269.91,
+   "gec": 8.0,
+   "teslim_gun": 18.0,
+   "oran": 23.35,
+   "iade_oran": 2.86,
+   "ciro_pay": 2.15
+  },
+  {
+   "kategori": "bilinmiyor",
+   "siparis": 1414,
+   "sorunlu": 288,
+   "iade": 37,
+   "ciro": 207280.13999999998,
+   "ort_tutar": 146.59,
+   "gec": 6.9,
+   "teslim_gun": 10.0,
+   "oran": 20.37,
+   "iade_oran": 2.62,
+   "ciro_pay": 1.31
+  },
+  {
+   "kategori": "bed_bath_table",
+   "siparis": 9306,
+   "sorunlu": 1647,
+   "iade": 156,
+   "ciro": 1239320.35,
+   "ort_tutar": 133.17,
+   "gec": 7.4,
+   "teslim_gun": 10.0,
+   "oran": 17.7,
+   "iade_oran": 1.68,
+   "ciro_pay": 7.85
+  },
+  {
+   "kategori": "furniture_decor",
+   "siparis": 6305,
+   "sorunlu": 1078,
+   "iade": 107,
+   "ciro": 899637.71,
+   "ort_tutar": 142.69,
+   "gec": 7.1,
+   "teslim_gun": 10.0,
+   "oran": 17.1,
+   "iade_oran": 1.7,
+   "ciro_pay": 5.7
+  },
+  {
+   "kategori": "computers_accessories",
+   "siparis": 6642,
+   "sorunlu": 1111,
+   "iade": 160,
+   "ciro": 1055767.29,
+   "ort_tutar": 158.95,
+   "gec": 6.3,
+   "teslim_gun": 11.0,
+   "oran": 16.73,
+   "iade_oran": 2.41,
+   "ciro_pay": 6.69
+  },
+  {
+   "kategori": "telephony",
+   "siparis": 4172,
+   "sorunlu": 682,
+   "iade": 94,
+   "ciro": 394404.71,
+   "ort_tutar": 94.54,
+   "gec": 7.0,
+   "teslim_gun": 10.0,
+   "oran": 16.35,
+   "iade_oran": 2.25,
+   "ciro_pay": 2.5
+  },
+  {
+   "kategori": "baby",
+   "siparis": 2828,
+   "sorunlu": 459,
+   "iade": 60,
+   "ciro": 477774.29,
+   "ort_tutar": 168.94,
+   "gec": 8.0,
+   "teslim_gun": 10.0,
+   "oran": 16.23,
+   "iade_oran": 2.12,
+   "ciro_pay": 3.03
+  },
+  {
+   "kategori": "watches_gifts",
+   "siparis": 5596,
+   "sorunlu": 895,
+   "iade": 125,
+   "ciro": 1299595.86,
+   "ort_tutar": 232.24,
+   "gec": 7.3,
+   "teslim_gun": 10.0,
+   "oran": 15.99,
+   "iade_oran": 2.23,
+   "ciro_pay": 8.23
+  },
+  {
+   "kategori": "construction_tools_construction",
+   "siparis": 740,
+   "sorunlu": 113,
+   "iade": 16,
+   "ciro": 166203.19,
+   "ort_tutar": 224.6,
+   "gec": 7.3,
+   "teslim_gun": 8.0,
+   "oran": 15.27,
+   "iade_oran": 2.16,
+   "ciro_pay": 1.05
+  },
+  {
+   "kategori": "auto",
+   "siparis": 3869,
+   "sorunlu": 582,
+   "iade": 71,
+   "ciro": 683028.78,
+   "ort_tutar": 176.54,
+   "gec": 7.2,
+   "teslim_gun": 9.0,
+   "oran": 15.04,
+   "iade_oran": 1.84,
+   "ciro_pay": 4.33
+  },
+  {
+   "kategori": "small_appliances",
+   "siparis": 627,
+   "sorunlu": 93,
+   "iade": 17,
+   "ciro": 206316.57,
+   "ort_tutar": 329.05,
+   "gec": 4.6,
+   "teslim_gun": 8.5,
+   "oran": 14.83,
+   "iade_oran": 2.71,
+   "ciro_pay": 1.31
+  },
+  {
+   "kategori": "consoles_games",
+   "siparis": 1048,
+   "sorunlu": 155,
+   "iade": 24,
+   "ciro": 173140.2,
+   "ort_tutar": 165.21,
+   "gec": 5.9,
+   "teslim_gun": 11.0,
+   "oran": 14.79,
+   "iade_oran": 2.29,
+   "ciro_pay": 1.1
+  },
+  {
+   "kategori": "electronics",
+   "siparis": 2538,
+   "sorunlu": 369,
+   "iade": 38,
+   "ciro": 206820.31,
+   "ort_tutar": 81.49,
+   "gec": 7.6,
+   "teslim_gun": 11.0,
+   "oran": 14.54,
+   "iade_oran": 1.5,
+   "ciro_pay": 1.31
+  },
+  {
+   "kategori": "musical_instruments",
+   "siparis": 624,
+   "sorunlu": 87,
+   "iade": 20,
+   "ciro": 210068.46,
+   "ort_tutar": 336.65,
+   "gec": 7.4,
+   "teslim_gun": 10.0,
+   "oran": 13.94,
+   "iade_oran": 3.21,
+   "ciro_pay": 1.33
+  },
+  {
+   "kategori": "housewares",
+   "siparis": 5820,
+   "sorunlu": 805,
+   "iade": 126,
+   "ciro": 779143.22,
+   "ort_tutar": 133.87,
+   "gec": 5.3,
+   "teslim_gun": 8.0,
+   "oran": 13.83,
+   "iade_oran": 2.16,
+   "ciro_pay": 4.94
+  },
+  {
+   "kategori": "garden_tools",
+   "siparis": 3477,
+   "sorunlu": 474,
+   "iade": 55,
+   "ciro": 582851.3099999999,
+   "ort_tutar": 167.63,
+   "gec": 6.5,
+   "teslim_gun": 11.0,
+   "oran": 13.63,
+   "iade_oran": 1.58,
+   "ciro_pay": 3.69
+  },
+  {
+   "kategori": "sports_leisure",
+   "siparis": 7662,
+   "sorunlu": 1039,
+   "iade": 136,
+   "ciro": 1153726.62,
+   "ort_tutar": 150.58,
+   "gec": 6.5,
+   "teslim_gun": 10.0,
+   "oran": 13.56,
+   "iade_oran": 1.77,
+   "ciro_pay": 7.31
+  },
+  {
+   "kategori": "perfumery",
+   "siparis": 3119,
+   "sorunlu": 423,
+   "iade": 37,
+   "ciro": 447805.02999999997,
+   "ort_tutar": 143.57,
+   "gec": 6.5,
+   "teslim_gun": 9.0,
+   "oran": 13.56,
+   "iade_oran": 1.19,
+   "ciro_pay": 2.84
+  },
+  {
+   "kategori": "toys",
+   "siparis": 3836,
+   "sorunlu": 515,
+   "iade": 74,
+   "ciro": 555869.42,
+   "ort_tutar": 144.91,
+   "gec": 6.3,
+   "teslim_gun": 9.0,
+   "oran": 13.43,
+   "iade_oran": 1.93,
+   "ciro_pay": 3.52
+  },
+  {
+   "kategori": "health_beauty",
+   "siparis": 8752,
+   "sorunlu": 1156,
+   "iade": 121,
+   "ciro": 1434419.57,
+   "ort_tutar": 163.9,
+   "gec": 7.4,
+   "teslim_gun": 9.0,
+   "oran": 13.21,
+   "iade_oran": 1.38,
+   "ciro_pay": 9.09
+  },
+  {
+   "kategori": "cool_stuff",
+   "siparis": 3595,
+   "sorunlu": 466,
+   "iade": 53,
+   "ciro": 719223.96,
+   "ort_tutar": 200.06,
+   "gec": 5.8,
+   "teslim_gun": 10.0,
+   "oran": 12.96,
+   "iade_oran": 1.47,
+   "ciro_pay": 4.56
+  },
+  {
+   "kategori": "home_appliances",
+   "siparis": 764,
+   "sorunlu": 98,
+   "iade": 13,
+   "ciro": 94990.43,
+   "ort_tutar": 124.33,
+   "gec": 4.3,
+   "teslim_gun": 9.0,
+   "oran": 12.83,
+   "iade_oran": 1.7,
+   "ciro_pay": 0.6
+  },
+  {
+   "kategori": "fashion_bags_accessories",
+   "siparis": 1845,
+   "sorunlu": 224,
+   "iade": 28,
+   "ciro": 183490.26,
+   "ort_tutar": 99.45,
+   "gec": 5.5,
+   "teslim_gun": 9.0,
+   "oran": 12.14,
+   "iade_oran": 1.52,
+   "ciro_pay": 1.16
+  },
+  {
+   "kategori": "pet_shop",
+   "siparis": 1700,
+   "sorunlu": 204,
+   "iade": 28,
+   "ciro": 253537.69,
+   "ort_tutar": 149.14,
+   "gec": 5.1,
+   "teslim_gun": 9.0,
+   "oran": 12.0,
+   "iade_oran": 1.65,
+   "ciro_pay": 1.61
+  },
+  {
+   "kategori": "stationery",
+   "siparis": 2294,
+   "sorunlu": 269,
+   "iade": 33,
+   "ciro": 278259.2,
+   "ort_tutar": 121.3,
+   "gec": 6.5,
+   "teslim_gun": 10.0,
+   "oran": 11.73,
+   "iade_oran": 1.44,
+   "ciro_pay": 1.76
+  },
+  {
+   "kategori": "luggage_accessories",
+   "siparis": 1023,
+   "sorunlu": 96,
+   "iade": 12,
+   "ciro": 169744.97,
+   "ort_tutar": 165.93,
+   "gec": 4.2,
+   "teslim_gun": 9.0,
+   "oran": 9.38,
+   "iade_oran": 1.17,
+   "ciro_pay": 1.08
+  },
+  {
+   "kategori": "books_general_interest",
+   "siparis": 508,
+   "sorunlu": 43,
+   "iade": 7,
+   "ciro": 55875.86,
+   "ort_tutar": 109.99,
+   "gec": 6.3,
+   "teslim_gun": 9.0,
+   "oran": 8.46,
+   "iade_oran": 1.38,
+   "ciro_pay": 0.35
+  }
+ ],
+ "odeme": [
+  {
+   "odeme_tipi": "voucher",
+   "siparis": 3123,
+   "sorunlu": 569,
+   "iade": 144,
+   "ciro": 350678.97000000003,
+   "ort_tutar": 115.24,
+   "gec": 5.8,
+   "teslim_gun": 10.0,
+   "oran": 18.22,
+   "iade_oran": 4.61,
+   "ciro_pay": 2.22
+  },
+  {
+   "odeme_tipi": "credit_card",
+   "siparis": 74721,
+   "sorunlu": 11654,
+   "iade": 1881,
+   "ciro": 12387494.46,
+   "ort_tutar": 166.87,
+   "gec": 6.5,
+   "teslim_gun": 10.0,
+   "oran": 15.6,
+   "iade_oran": 2.52,
+   "ciro_pay": 78.47
+  },
+  {
+   "odeme_tipi": "boleto",
+   "siparis": 19721,
+   "sorunlu": 3027,
+   "iade": 500,
+   "ciro": 2833164.15,
+   "ort_tutar": 144.87,
+   "gec": 7.1,
+   "teslim_gun": 11.0,
+   "oran": 15.35,
+   "iade_oran": 2.54,
+   "ciro_pay": 17.95
+  },
+  {
+   "odeme_tipi": "debit_card",
+   "siparis": 1525,
+   "sorunlu": 209,
+   "iade": 36,
+   "ciro": 214865.99,
+   "ort_tutar": 141.55,
+   "gec": 5.2,
+   "teslim_gun": 8.0,
+   "oran": 13.7,
+   "iade_oran": 2.36,
+   "ciro_pay": 1.36
+  }
+ ],
+ "musteri_ili": [
+  {
+   "customer_state": "MA",
+   "siparis": 743,
+   "sorunlu": 171,
+   "iade": 21,
+   "ciro": 150173.14,
+   "ort_tutar": 204.04,
+   "gec": 16.8,
+   "teslim_gun": 19.0,
+   "oran": 23.01,
+   "iade_oran": 2.83,
+   "ciro_pay": 0.95
+  },
+  {
+   "customer_state": "RJ",
+   "siparis": 12792,
+   "sorunlu": 2768,
+   "iade": 339,
+   "ciro": 2117334.38,
+   "ort_tutar": 166.55,
+   "gec": 11.7,
+   "teslim_gun": 12.0,
+   "oran": 21.64,
+   "iade_oran": 2.65,
+   "ciro_pay": 13.41
+  },
+  {
+   "customer_state": "PA",
+   "siparis": 971,
+   "sorunlu": 206,
+   "iade": 27,
+   "ciro": 216364.02,
+   "ort_tutar": 223.98,
+   "gec": 10.9,
+   "teslim_gun": 21.0,
+   "oran": 21.22,
+   "iade_oran": 2.78,
+   "ciro_pay": 1.37
+  },
+  {
+   "customer_state": "CE",
+   "siparis": 1328,
+   "sorunlu": 272,
+   "iade": 27,
+   "ciro": 273656.52,
+   "ort_tutar": 207.32,
+   "gec": 13.3,
+   "teslim_gun": 18.0,
+   "oran": 20.48,
+   "iade_oran": 2.03,
+   "ciro_pay": 1.73
+  },
+  {
+   "customer_state": "BA",
+   "siparis": 3376,
+   "sorunlu": 684,
+   "iade": 88,
+   "ciro": 610511.33,
+   "ort_tutar": 182.02,
+   "gec": 11.7,
+   "teslim_gun": 16.0,
+   "oran": 20.26,
+   "iade_oran": 2.61,
+   "ciro_pay": 3.87
+  },
+  {
+   "customer_state": "PB",
+   "siparis": 535,
+   "sorunlu": 95,
+   "iade": 13,
+   "ciro": 140913.07,
+   "ort_tutar": 265.37,
+   "gec": 10.1,
+   "teslim_gun": 18.0,
+   "oran": 17.76,
+   "iade_oran": 2.43,
+   "ciro_pay": 0.89
+  },
+  {
+   "customer_state": "PE",
+   "siparis": 1645,
+   "sorunlu": 291,
+   "iade": 30,
+   "ciro": 320549.2,
+   "ort_tutar": 195.34,
+   "gec": 9.3,
+   "teslim_gun": 15.0,
+   "oran": 17.69,
+   "iade_oran": 1.82,
+   "ciro_pay": 2.03
+  },
+  {
+   "customer_state": "ES",
+   "siparis": 2029,
+   "sorunlu": 332,
+   "iade": 45,
+   "ciro": 323734.77,
+   "ort_tutar": 160.19,
+   "gec": 10.5,
+   "teslim_gun": 13.0,
+   "oran": 16.36,
+   "iade_oran": 2.22,
+   "ciro_pay": 2.05
+  },
+  {
+   "customer_state": "GO",
+   "siparis": 2011,
+   "sorunlu": 324,
+   "iade": 49,
+   "ciro": 346552.26,
+   "ort_tutar": 173.36,
+   "gec": 6.4,
+   "teslim_gun": 13.0,
+   "oran": 16.11,
+   "iade_oran": 2.44,
+   "ciro_pay": 2.2
+  },
+  {
+   "customer_state": "DF",
+   "siparis": 2134,
+   "sorunlu": 333,
+   "iade": 37,
+   "ciro": 352029.33,
+   "ort_tutar": 166.13,
+   "gec": 5.5,
+   "teslim_gun": 11.0,
+   "oran": 15.6,
+   "iade_oran": 1.73,
+   "ciro_pay": 2.23
+  },
+  {
+   "customer_state": "SC",
+   "siparis": 3625,
+   "sorunlu": 561,
+   "iade": 79,
+   "ciro": 607559.37,
+   "ort_tutar": 168.67,
+   "gec": 8.0,
+   "teslim_gun": 13.0,
+   "oran": 15.48,
+   "iade_oran": 2.18,
+   "ciro_pay": 3.85
+  },
+  {
+   "customer_state": "MS",
+   "siparis": 715,
+   "sorunlu": 107,
+   "iade": 16,
+   "ciro": 135956.67,
+   "ort_tutar": 191.76,
+   "gec": 9.5,
+   "teslim_gun": 13.0,
+   "oran": 14.97,
+   "iade_oran": 2.24,
+   "ciro_pay": 0.86
+  },
+  {
+   "customer_state": "MT",
+   "siparis": 904,
+   "sorunlu": 132,
+   "iade": 17,
+   "ciro": 185666.33,
+   "ort_tutar": 206.07,
+   "gec": 5.9,
+   "teslim_gun": 16.0,
+   "oran": 14.6,
+   "iade_oran": 1.88,
+   "ciro_pay": 1.18
+  },
+  {
+   "customer_state": "MG",
+   "siparis": 11591,
+   "sorunlu": 1640,
+   "iade": 302,
+   "ciro": 1850540.94,
+   "ort_tutar": 160.86,
+   "gec": 4.5,
+   "teslim_gun": 10.0,
+   "oran": 14.15,
+   "iade_oran": 2.61,
+   "ciro_pay": 11.72
+  },
+  {
+   "customer_state": "RS",
+   "siparis": 5441,
+   "sorunlu": 761,
+   "iade": 115,
+   "ciro": 881113.79,
+   "ort_tutar": 162.93,
+   "gec": 6.0,
+   "teslim_gun": 13.0,
+   "oran": 13.99,
+   "iade_oran": 2.11,
+   "ciro_pay": 5.58
+  },
+  {
+   "customer_state": "PR",
+   "siparis": 5025,
+   "sorunlu": 680,
+   "iade": 122,
+   "ciro": 798440.72,
+   "ort_tutar": 160.39,
+   "gec": 4.0,
+   "teslim_gun": 10.0,
+   "oran": 13.53,
+   "iade_oran": 2.43,
+   "ciro_pay": 5.06
+  },
+  {
+   "customer_state": "SP",
+   "siparis": 41621,
+   "sorunlu": 5620,
+   "iade": 1174,
+   "ciro": 5904881.86,
+   "ort_tutar": 143.1,
+   "gec": 4.4,
+   "teslim_gun": 7.0,
+   "oran": 13.5,
+   "iade_oran": 2.82,
+   "ciro_pay": 37.41
+  }
+ ],
+ "satici_ili": [
+  {
+   "seller_state": "SP",
+   "siparis": 69796,
+   "sorunlu": 10859,
+   "iade": 1347,
+   "ciro": 10208488.9,
+   "ort_tutar": 146.26,
+   "gec": 7.2,
+   "teslim_gun": 9.0,
+   "oran": 15.56,
+   "iade_oran": 1.93,
+   "ciro_pay": 64.67
+  },
+  {
+   "seller_state": "DF",
+   "siparis": 815,
+   "sorunlu": 124,
+   "iade": 14,
+   "ciro": 115295.28,
+   "ort_tutar": 141.47,
+   "gec": 5.2,
+   "teslim_gun": 10.0,
+   "oran": 15.21,
+   "iade_oran": 1.72,
+   "ciro_pay": 0.73
+  },
+  {
+   "seller_state": "RJ",
+   "siparis": 4268,
+   "sorunlu": 622,
+   "iade": 74,
+   "ciro": 928446.48,
+   "ort_tutar": 217.54,
+   "gec": 7.1,
+   "teslim_gun": 9.0,
+   "oran": 14.57,
+   "iade_oran": 1.73,
+   "ciro_pay": 5.88
+  },
+  {
+   "seller_state": "PR",
+   "siparis": 7549,
+   "sorunlu": 1072,
+   "iade": 135,
+   "ciro": 1453571.51,
+   "ort_tutar": 192.55,
+   "gec": 5.3,
+   "teslim_gun": 11.0,
+   "oran": 14.2,
+   "iade_oran": 1.79,
+   "ciro_pay": 9.21
+  },
+  {
+   "seller_state": "BA",
+   "siparis": 567,
+   "sorunlu": 80,
+   "iade": 14,
+   "ciro": 306510.23,
+   "ort_tutar": 540.58,
+   "gec": 4.8,
+   "teslim_gun": 11.0,
+   "oran": 14.11,
+   "iade_oran": 2.47,
+   "ciro_pay": 1.94
+  },
+  {
+   "seller_state": "SC",
+   "siparis": 3602,
+   "sorunlu": 495,
+   "iade": 47,
+   "ciro": 735126.55,
+   "ort_tutar": 204.09,
+   "gec": 4.9,
+   "teslim_gun": 11.0,
+   "oran": 13.74,
+   "iade_oran": 1.3,
+   "ciro_pay": 4.66
+  },
+  {
+   "seller_state": "MG",
+   "siparis": 7819,
+   "sorunlu": 1006,
+   "iade": 148,
+   "ciro": 1215212.87,
+   "ort_tutar": 155.42,
+   "gec": 4.7,
+   "teslim_gun": 10.0,
+   "oran": 12.87,
+   "iade_oran": 1.89,
+   "ciro_pay": 7.7
+  },
+  {
+   "seller_state": "RS",
+   "siparis": 1968,
+   "sorunlu": 201,
+   "iade": 24,
+   "ciro": 434250.91,
+   "ort_tutar": 220.66,
+   "gec": 3.1,
+   "teslim_gun": 9.0,
+   "oran": 10.21,
+   "iade_oran": 1.22,
+   "ciro_pay": 2.75
+  }
+ ],
+ "ay": [
+  {
+   "ay": "2017-01",
+   "siparis": 800,
+   "sorunlu": 136,
+   "iade": 26,
+   "ciro": 137188.49,
+   "ort_tutar": 173.88,
+   "gec": 2.8,
+   "teslim_gun": 10.0,
+   "oran": 17.0,
+   "iade_oran": 3.25,
+   "ciro_pay": 0.87
+  },
+  {
+   "ay": "2017-02",
+   "siparis": 1780,
+   "sorunlu": 309,
+   "iade": 87,
+   "ciro": 286280.62,
+   "ort_tutar": 165.19,
+   "gec": 2.8,
+   "teslim_gun": 10.0,
+   "oran": 17.36,
+   "iade_oran": 4.89,
+   "ciro_pay": 1.81
+  },
+  {
+   "ay": "2017-03",
+   "siparis": 2682,
+   "sorunlu": 419,
+   "iade": 99,
+   "ciro": 432048.59,
+   "ort_tutar": 163.59,
+   "gec": 4.3,
+   "teslim_gun": 10.0,
+   "oran": 15.62,
+   "iade_oran": 3.69,
+   "ciro_pay": 2.74
+  },
+  {
+   "ay": "2017-04",
+   "siparis": 2404,
+   "sorunlu": 395,
+   "iade": 62,
+   "ciro": 412422.24,
+   "ort_tutar": 172.49,
+   "gec": 6.3,
+   "teslim_gun": 12.0,
+   "oran": 16.43,
+   "iade_oran": 2.58,
+   "ciro_pay": 2.61
+  },
+  {
+   "ay": "2017-05",
+   "siparis": 3700,
+   "sorunlu": 524,
+   "iade": 117,
+   "ciro": 586190.95,
+   "ort_tutar": 160.16,
+   "gec": 2.9,
+   "teslim_gun": 9.0,
+   "oran": 14.16,
+   "iade_oran": 3.16,
+   "ciro_pay": 3.71
+  },
+  {
+   "ay": "2017-06",
+   "siparis": 3245,
+   "sorunlu": 446,
+   "iade": 80,
+   "ciro": 502963.04,
+   "ort_tutar": 156.35,
+   "gec": 2.9,
+   "teslim_gun": 10.0,
+   "oran": 13.74,
+   "iade_oran": 2.47,
+   "ciro_pay": 3.19
+  },
+  {
+   "ay": "2017-07",
+   "siparis": 4026,
+   "sorunlu": 539,
+   "iade": 115,
+   "ciro": 584971.62,
+   "ort_tutar": 147.39,
+   "gec": 2.7,
+   "teslim_gun": 10.0,
+   "oran": 13.39,
+   "iade_oran": 2.86,
+   "ciro_pay": 3.71
+  },
+  {
+   "ay": "2017-08",
+   "siparis": 4331,
+   "sorunlu": 543,
+   "iade": 135,
+   "ciro": 668204.6,
+   "ort_tutar": 155.65,
+   "gec": 2.8,
+   "teslim_gun": 9.0,
+   "oran": 12.54,
+   "iade_oran": 3.12,
+   "ciro_pay": 4.23
+  },
+  {
+   "ay": "2017-09",
+   "siparis": 4285,
+   "sorunlu": 575,
+   "iade": 104,
+   "ciro": 720398.91,
+   "ort_tutar": 169.79,
+   "gec": 4.2,
+   "teslim_gun": 10.0,
+   "oran": 13.42,
+   "iade_oran": 2.43,
+   "ciro_pay": 4.56
+  },
+  {
+   "ay": "2017-10",
+   "siparis": 4631,
+   "sorunlu": 655,
+   "iade": 132,
+   "ciro": 769312.37,
+   "ort_tutar": 168.41,
+   "gec": 4.0,
+   "teslim_gun": 10.0,
+   "oran": 14.14,
+   "iade_oran": 2.85,
+   "ciro_pay": 4.87
+  },
+  {
+   "ay": "2017-11",
+   "siparis": 7544,
+   "sorunlu": 1489,
+   "iade": 217,
+   "ciro": 1179143.77,
+   "ort_tutar": 158.25,
+   "gec": 12.0,
+   "teslim_gun": 12.0,
+   "oran": 19.74,
+   "iade_oran": 2.88,
+   "ciro_pay": 7.47
+  },
+  {
+   "ay": "2017-12",
+   "siparis": 5673,
+   "sorunlu": 990,
+   "iade": 129,
+   "ciro": 863547.23,
+   "ort_tutar": 153.55,
+   "gec": 7.2,
+   "teslim_gun": 13.0,
+   "oran": 17.45,
+   "iade_oran": 2.27,
+   "ciro_pay": 5.47
+  },
+  {
+   "ay": "2018-01",
+   "siparis": 7269,
+   "sorunlu": 1196,
+   "iade": 192,
+   "ciro": 1107301.89,
+   "ort_tutar": 153.37,
+   "gec": 5.5,
+   "teslim_gun": 11.0,
+   "oran": 16.45,
+   "iade_oran": 2.64,
+   "ciro_pay": 7.01
+  },
+  {
+   "ay": "2018-02",
+   "siparis": 6728,
+   "sorunlu": 1477,
+   "iade": 198,
+   "ciro": 986908.96,
+   "ort_tutar": 147.43,
+   "gec": 13.8,
+   "teslim_gun": 14.0,
+   "oran": 21.95,
+   "iade_oran": 2.94,
+   "ciro_pay": 6.25
+  },
+  {
+   "ay": "2018-03",
+   "siparis": 7211,
+   "sorunlu": 1715,
+   "iade": 150,
+   "ciro": 1155126.82,
+   "ort_tutar": 160.7,
+   "gec": 18.4,
+   "teslim_gun": 13.0,
+   "oran": 23.78,
+   "iade_oran": 2.08,
+   "ciro_pay": 7.32
+  },
+  {
+   "ay": "2018-04",
+   "siparis": 6939,
+   "sorunlu": 951,
+   "iade": 132,
+   "ciro": 1159698.04,
+   "ort_tutar": 167.25,
+   "gec": 4.4,
+   "teslim_gun": 9.0,
+   "oran": 13.71,
+   "iade_oran": 1.9,
+   "ciro_pay": 7.35
+  },
+  {
+   "ay": "2018-05",
+   "siparis": 6873,
+   "sorunlu": 868,
+   "iade": 142,
+   "ciro": 1149781.82,
+   "ort_tutar": 167.78,
+   "gec": 6.4,
+   "teslim_gun": 9.0,
+   "oran": 12.63,
+   "iade_oran": 2.07,
+   "ciro_pay": 7.28
+  },
+  {
+   "ay": "2018-06",
+   "siparis": 6167,
+   "sorunlu": 697,
+   "iade": 100,
+   "ciro": 1022677.11,
+   "ort_tutar": 166.02,
+   "gec": 1.2,
+   "teslim_gun": 7.0,
+   "oran": 11.3,
+   "iade_oran": 1.62,
+   "ciro_pay": 6.48
+  },
+  {
+   "ay": "2018-07",
+   "siparis": 6292,
+   "sorunlu": 753,
+   "iade": 170,
+   "ciro": 1058728.03,
+   "ort_tutar": 168.78,
+   "gec": 3.3,
+   "teslim_gun": 7.0,
+   "oran": 11.97,
+   "iade_oran": 2.7,
+   "ciro_pay": 6.71
+  },
+  {
+   "ay": "2018-08",
+   "siparis": 6512,
+   "sorunlu": 784,
+   "iade": 176,
+   "ciro": 1003308.47,
+   "ort_tutar": 155.5,
+   "gec": 6.0,
+   "teslim_gun": 7.0,
+   "oran": 12.04,
+   "iade_oran": 2.7,
+   "ciro_pay": 6.36
+  }
+ ],
+ "teslim_bant": [
+  {
+   "teslim_bant": "0-3 gun",
+   "siparis": 8602,
+   "sorunlu": 645,
+   "iade": 108,
+   "ciro": 1093936.27,
+   "ort_tutar": 127.17,
+   "gec": 0.1,
+   "teslim_gun": 2.0,
+   "oran": 7.5,
+   "iade_oran": 1.26,
+   "ciro_pay": 6.93
+  },
+  {
+   "teslim_bant": "4-7 gun",
+   "siparis": 25043,
+   "sorunlu": 2106,
+   "iade": 299,
+   "ciro": 3630982.44,
+   "ort_tutar": 144.99,
+   "gec": 0.4,
+   "teslim_gun": 6.0,
+   "oran": 8.41,
+   "iade_oran": 1.19,
+   "ciro_pay": 23.0
+  },
+  {
+   "teslim_bant": "8-14 gun",
+   "siparis": 36333,
+   "sorunlu": 3567,
+   "iade": 393,
+   "ciro": 5925668.43,
+   "ort_tutar": 163.09,
+   "gec": 0.9,
+   "teslim_gun": 10.0,
+   "oran": 9.82,
+   "iade_oran": 1.08,
+   "ciro_pay": 37.54
+  },
+  {
+   "teslim_bant": "15-21 gun",
+   "siparis": 15305,
+   "sorunlu": 2020,
+   "iade": 219,
+   "ciro": 2676567.63,
+   "ort_tutar": 174.88,
+   "gec": 4.3,
+   "teslim_gun": 17.0,
+   "oran": 13.2,
+   "iade_oran": 1.43,
+   "ciro_pay": 16.96
+  },
+  {
+   "teslim_bant": "22-30 gun",
+   "siparis": 6845,
+   "sorunlu": 1923,
+   "iade": 113,
+   "ciro": 1233916.41,
+   "ort_tutar": 180.27,
+   "gec": 30.5,
+   "teslim_gun": 25.0,
+   "oran": 28.09,
+   "iade_oran": 1.65,
+   "ciro_pay": 7.82
+  },
+  {
+   "teslim_bant": "30+ gun",
+   "siparis": 4076,
+   "sorunlu": 2708,
+   "iade": 108,
+   "ciro": 810714.0,
+   "ort_tutar": 198.9,
+   "gec": 82.2,
+   "teslim_gun": 38.0,
+   "oran": 66.44,
+   "iade_oran": 2.65,
+   "ciro_pay": 5.14
+  }
+ ],
+ "gecikme_bant": [
+  {
+   "gecikme_bant": "15+ gun erken",
+   "siparis": 34693,
+   "sorunlu": 3315,
+   "iade": 406,
+   "oran": 9.56,
+   "iade_oran": 1.17
+  },
+  {
+   "gecikme_bant": "8-14 gun erken",
+   "siparis": 36353,
+   "sorunlu": 3469,
+   "iade": 444,
+   "oran": 9.54,
+   "iade_oran": 1.22
+  },
+  {
+   "gecikme_bant": "3-7 gun erken",
+   "siparis": 14324,
+   "sorunlu": 1518,
+   "iade": 179,
+   "oran": 10.6,
+   "iade_oran": 1.25
+  },
+  {
+   "gecikme_bant": "0-2 gun erken",
+   "siparis": 4302,
+   "sorunlu": 538,
+   "iade": 54,
+   "oran": 12.51,
+   "iade_oran": 1.26
+  },
+  {
+   "gecikme_bant": "1-3 gun gec",
+   "siparis": 1869,
+   "sorunlu": 617,
+   "iade": 43,
+   "oran": 33.01,
+   "iade_oran": 2.3
+  },
+  {
+   "gecikme_bant": "4-7 gun gec",
+   "siparis": 1802,
+   "sorunlu": 1232,
+   "iade": 38,
+   "oran": 68.37,
+   "iade_oran": 2.11
+  },
+  {
+   "gecikme_bant": "7+ gun gec",
+   "siparis": 2860,
+   "sorunlu": 2279,
+   "iade": 75,
+   "oran": 79.69,
+   "iade_oran": 2.62
+  }
+ ],
+ "fiyat_bant": [
+  {
+   "fiyat_bant": "(0.0, 50.0]",
+   "siparis": 16809,
+   "sorunlu": 2005,
+   "iade": 257,
+   "oran": 11.93,
+   "iade_oran": 1.53
+  },
+  {
+   "fiyat_bant": "(50.0, 100.0]",
+   "siparis": 29956,
+   "sorunlu": 4135,
+   "iade": 499,
+   "oran": 13.8,
+   "iade_oran": 1.67
+  },
+  {
+   "fiyat_bant": "(100.0, 200.0]",
+   "siparis": 31576,
+   "sorunlu": 4787,
+   "iade": 551,
+   "oran": 15.16,
+   "iade_oran": 1.74
+  },
+  {
+   "fiyat_bant": "(200.0, 400.0]",
+   "siparis": 14000,
+   "sorunlu": 2527,
+   "iade": 337,
+   "oran": 18.05,
+   "iade_oran": 2.41
+  },
+  {
+   "fiyat_bant": "(400.0, 1000000000.0]",
+   "siparis": 6012,
+   "sorunlu": 1269,
+   "iade": 185,
+   "oran": 21.11,
+   "iade_oran": 3.08
+  }
+ ],
+ "kalem_bant": [
+  {
+   "kalem_bant": "(0, 1]",
+   "siparis": 88586,
+   "sorunlu": 11918,
+   "iade": 1601,
+   "oran": 13.45,
+   "iade_oran": 1.81
+  },
+  {
+   "kalem_bant": "(1, 2]",
+   "siparis": 7491,
+   "sorunlu": 2044,
+   "iade": 170,
+   "oran": 27.29,
+   "iade_oran": 2.27
+  },
+  {
+   "kalem_bant": "(2, 3]",
+   "siparis": 1317,
+   "sorunlu": 411,
+   "iade": 33,
+   "oran": 31.21,
+   "iade_oran": 2.51
+  },
+  {
+   "kalem_bant": "(3, 100]",
+   "siparis": 959,
+   "sorunlu": 350,
+   "iade": 25,
+   "oran": 36.5,
+   "iade_oran": 2.61
+  }
+ ],
+ "satici": {
+  "degerlendirilen": 424,
+  "esik": 50,
+  "medyan_oran": 13.7,
+  "ust_ceyrek": 17.98,
+  "en_kotu_10_pay": 10.89,
+  "en_kotu_10_siparis_pay": 5.74,
+  "en_kotu": [
+   {
+    "ana_satici": "1ca7077d890b907f89be8c954a02686a",
+    "siparis": 115,
+    "sorunlu": 72,
+    "ciro": 15106.94,
+    "oran": 62.6
+   },
+   {
+    "ana_satici": "2eb70248d66e0e3ef83659f71b244378",
+    "siparis": 200,
+    "sorunlu": 105,
+    "ciro": 45666.29,
+    "oran": 52.5
+   },
+   {
+    "ana_satici": "54965bbe3e4f07ae045b90b0b8541f52",
+    "siparis": 77,
+    "sorunlu": 37,
+    "ciro": 12983.76,
+    "oran": 48.1
+   },
+   {
+    "ana_satici": "972d0f9cf61b499a4812cf0bfa3ad3c4",
+    "siparis": 78,
+    "sorunlu": 33,
+    "ciro": 9728.09,
+    "oran": 42.3
+   },
+   {
+    "ana_satici": "bbad7e518d7af88a0897397ffdca1979",
+    "siparis": 67,
+    "sorunlu": 27,
+    "ciro": 5868.01,
+    "oran": 40.3
+   },
+   {
+    "ana_satici": "a49928bcdf77c55c6d6e05e09a9b4ca5",
+    "siparis": 96,
+    "sorunlu": 38,
+    "ciro": 10376.69,
+    "oran": 39.6
+   },
+   {
+    "ana_satici": "2a1348e9addc1af5aaa619b1a3679d6b",
+    "siparis": 52,
+    "sorunlu": 20,
+    "ciro": 4069.4300000000003,
+    "oran": 38.5
+   },
+   {
+    "ana_satici": "0b35c634521043bf4b47e21547b99ab5",
+    "siparis": 50,
+    "sorunlu": 19,
+    "ciro": 16391.77,
+    "oran": 38.0
+   },
+   {
+    "ana_satici": "712e6ed8aa4aa1fa65dab41fed5737e4",
+    "siparis": 79,
+    "sorunlu": 30,
+    "ciro": 46704.13,
+    "oran": 38.0
+   },
+   {
+    "ana_satici": "6fd52c528dcb38be2eea044946b811f8",
+    "siparis": 67,
+    "sorunlu": 25,
+    "ciro": 8881.58,
+    "oran": 37.3
+   }
+  ]
+ },
+ "urun": {
+  "degerlendirilen": 584,
+  "esik": 20,
+  "en_kotu": [
+   {
+    "ana_urun": "cd46a885543f0e169a49f1eb25c04e43",
+    "kategori": "computers_accessories",
+    "siparis": 28,
+    "sorunlu": 23,
+    "oran": 82.1
+   },
+   {
+    "ana_urun": "b1d207586fca400a2370d50a9ba1da98",
+    "kategori": "bilinmiyor",
+    "siparis": 43,
+    "sorunlu": 31,
+    "oran": 72.1
+   },
+   {
+    "ana_urun": "89b121bee266dcd25688a1ba72eefb61",
+    "kategori": "computers_accessories",
+    "siparis": 61,
+    "sorunlu": 40,
+    "oran": 65.6
+   },
+   {
+    "ana_urun": "25c38557cf793876c5abdd5931f922db",
+    "kategori": "baby",
+    "siparis": 37,
+    "sorunlu": 21,
+    "oran": 56.8
+   },
+   {
+    "ana_urun": "7b35ccd93a2184646c03b70326626923",
+    "kategori": "sports_leisure",
+    "siparis": 20,
+    "sorunlu": 11,
+    "oran": 55.0
+   },
+   {
+    "ana_urun": "fb01a5fc09b9b9563c2ee41a22f07d54",
+    "kategori": "consoles_games",
+    "siparis": 23,
+    "sorunlu": 12,
+    "oran": 52.2
+   },
+   {
+    "ana_urun": "0cf41187284d7f099adc8415a743ebbd",
+    "kategori": "baby",
+    "siparis": 31,
+    "sorunlu": 16,
+    "oran": 51.6
+   },
+   {
+    "ana_urun": "1dec4c88c685d5a07bf01dcb0f8bf9f8",
+    "kategori": "auto",
+    "siparis": 35,
+    "sorunlu": 18,
+    "oran": 51.4
+   },
+   {
+    "ana_urun": "b24af8bca8813bcde4140ff8562f5e47",
+    "kategori": "telephony",
+    "siparis": 23,
+    "sorunlu": 10,
+    "oran": 43.5
+   },
+   {
+    "ana_urun": "51f876eb62be778c757503cf7f8a3b74",
+    "kategori": "health_beauty",
+    "siparis": 22,
+    "sorunlu": 9,
+    "oran": 40.9
+   }
+  ]
+ },
+ "neden": [
+  {
+   "neden": "Teslim edilmedi",
+   "adet": 3679,
+   "pay": 23.8
+  },
+  {
+   "neden": "Metinde neden ayirt edilemedi",
+   "adet": 3418,
+   "pay": 22.11
+  },
+  {
+   "neden": "Neden belirtilmemis",
+   "adet": 3305,
+   "pay": 21.38
+  },
+  {
+   "neden": "Eksik veya yanlis urun",
+   "adet": 1506,
+   "pay": 9.74
+  },
+  {
+   "neden": "Beklentiyi karsilamadi",
+   "adet": 585,
+   "pay": 3.78
+  },
+  {
+   "neden": "Kalite / arizali",
+   "adet": 582,
+   "pay": 3.76
+  },
+  {
+   "neden": "Gec teslimat",
+   "adet": 546,
+   "pay": 3.53
+  },
+  {
+   "neden": "Urun tanitima uymuyor",
+   "adet": 459,
+   "pay": 2.97
+  },
+  {
+   "neden": "Hasarli geldi",
+   "adet": 349,
+   "pay": 2.26
+  },
+  {
+   "neden": "Iptal edildi (siparis durumu)",
+   "adet": 345,
+   "pay": 2.23
+  },
+  {
+   "neden": "Tedarik edilemedi (siparis durumu)",
+   "adet": 343,
+   "pay": 2.22
+  },
+  {
+   "neden": "Musteri hizmeti",
+   "adet": 109,
+   "pay": 0.7
+  },
+  {
+   "neden": "Fatura / belge sorunu",
+   "adet": 106,
+   "pay": 0.69
+  },
+  {
+   "neden": "Beden / olcu uyumsuz",
+   "adet": 68,
+   "pay": 0.44
+  },
+  {
+   "neden": "Stok yok / iptal",
+   "adet": 61,
+   "pay": 0.39
+  }
+ ],
+ "neden_kategori": [
+  {
+   "kategori": "auto",
+   "Beklentiyi karsilamadi": 4.6,
+   "Eksik veya yanlis urun": 19.3,
+   "Gec teslimat": 8.9,
+   "Kalite / arizali": 7.9,
+   "Teslim edilmedi": 54.3,
+   "Urun tanitima uymuyor": 5.0
+  },
+  {
+   "kategori": "bed_bath_table",
+   "Beklentiyi karsilamadi": 13.1,
+   "Eksik veya yanlis urun": 21.7,
+   "Gec teslimat": 6.7,
+   "Kalite / arizali": 7.3,
+   "Teslim edilmedi": 45.7,
+   "Urun tanitima uymuyor": 5.5
+  },
+  {
+   "kategori": "computers_accessories",
+   "Beklentiyi karsilamadi": 7.0,
+   "Eksik veya yanlis urun": 19.8,
+   "Gec teslimat": 8.4,
+   "Kalite / arizali": 12.8,
+   "Teslim edilmedi": 41.1,
+   "Urun tanitima uymuyor": 10.8
+  },
+  {
+   "kategori": "furniture_decor",
+   "Beklentiyi karsilamadi": 9.8,
+   "Eksik veya yanlis urun": 31.2,
+   "Gec teslimat": 5.2,
+   "Kalite / arizali": 3.6,
+   "Teslim edilmedi": 46.2,
+   "Urun tanitima uymuyor": 4.0
+  },
+  {
+   "kategori": "health_beauty",
+   "Beklentiyi karsilamadi": 7.7,
+   "Eksik veya yanlis urun": 18.1,
+   "Gec teslimat": 8.1,
+   "Kalite / arizali": 5.2,
+   "Teslim edilmedi": 55.5,
+   "Urun tanitima uymuyor": 5.4
+  },
+  {
+   "kategori": "housewares",
+   "Beklentiyi karsilamadi": 8.9,
+   "Eksik veya yanlis urun": 24.4,
+   "Gec teslimat": 7.1,
+   "Kalite / arizali": 8.9,
+   "Teslim edilmedi": 46.8,
+   "Urun tanitima uymuyor": 3.8
+  },
+  {
+   "kategori": "sports_leisure",
+   "Beklentiyi karsilamadi": 5.0,
+   "Eksik veya yanlis urun": 22.0,
+   "Gec teslimat": 7.7,
+   "Kalite / arizali": 2.5,
+   "Teslim edilmedi": 57.1,
+   "Urun tanitima uymuyor": 5.6
+  },
+  {
+   "kategori": "telephony",
+   "Beklentiyi karsilamadi": 8.4,
+   "Eksik veya yanlis urun": 22.7,
+   "Gec teslimat": 6.8,
+   "Kalite / arizali": 15.5,
+   "Teslim edilmedi": 39.8,
+   "Urun tanitima uymuyor": 6.8
+  },
+  {
+   "kategori": "toys",
+   "Beklentiyi karsilamadi": 7.6,
+   "Eksik veya yanlis urun": 18.3,
+   "Gec teslimat": 7.1,
+   "Kalite / arizali": 12.1,
+   "Teslim edilmedi": 47.3,
+   "Urun tanitima uymuyor": 7.6
+  },
+  {
+   "kategori": "watches_gifts",
+   "Beklentiyi karsilamadi": 11.0,
+   "Eksik veya yanlis urun": 10.3,
+   "Gec teslimat": 5.6,
+   "Kalite / arizali": 13.0,
+   "Teslim edilmedi": 48.3,
+   "Urun tanitima uymuyor": 11.7
+  }
+ ],
+ "neden_listesi": [
+  "Teslim edilmedi",
+  "Eksik veya yanlis urun",
+  "Beklentiyi karsilamadi",
+  "Kalite / arizali",
+  "Gec teslimat",
+  "Urun tanitima uymuyor"
+ ],
+ "neden_ay": [
+  {
+   "ay": "2017-01",
+   "Beklentiyi karsilamadi": 2.9,
+   "Eksik veya yanlis urun": 27.9,
+   "Gec teslimat": 8.8,
+   "Kalite / arizali": 11.8,
+   "Teslim edilmedi": 42.6,
+   "Urun tanitima uymuyor": 5.9
+  },
+  {
+   "ay": "2017-02",
+   "Beklentiyi karsilamadi": 11.2,
+   "Eksik veya yanlis urun": 6.7,
+   "Gec teslimat": 9.7,
+   "Kalite / arizali": 9.7,
+   "Teslim edilmedi": 60.4,
+   "Urun tanitima uymuyor": 2.2
+  },
+  {
+   "ay": "2017-03",
+   "Beklentiyi karsilamadi": 10.0,
+   "Eksik veya yanlis urun": 18.0,
+   "Gec teslimat": 9.0,
+   "Kalite / arizali": 12.0,
+   "Teslim edilmedi": 47.0,
+   "Urun tanitima uymuyor": 4.0
+  },
+  {
+   "ay": "2017-04",
+   "Beklentiyi karsilamadi": 8.7,
+   "Eksik veya yanlis urun": 15.1,
+   "Gec teslimat": 5.2,
+   "Kalite / arizali": 8.1,
+   "Teslim edilmedi": 57.6,
+   "Urun tanitima uymuyor": 5.2
+  },
+  {
+   "ay": "2017-05",
+   "Beklentiyi karsilamadi": 12.2,
+   "Eksik veya yanlis urun": 20.1,
+   "Gec teslimat": 9.5,
+   "Kalite / arizali": 3.2,
+   "Teslim edilmedi": 47.1,
+   "Urun tanitima uymuyor": 7.9
+  },
+  {
+   "ay": "2017-06",
+   "Beklentiyi karsilamadi": 6.3,
+   "Eksik veya yanlis urun": 19.6,
+   "Gec teslimat": 12.2,
+   "Kalite / arizali": 11.1,
+   "Teslim edilmedi": 42.9,
+   "Urun tanitima uymuyor": 7.9
+  },
+  {
+   "ay": "2017-07",
+   "Beklentiyi karsilamadi": 10.8,
+   "Eksik veya yanlis urun": 22.2,
+   "Gec teslimat": 4.4,
+   "Kalite / arizali": 6.9,
+   "Teslim edilmedi": 48.8,
+   "Urun tanitima uymuyor": 6.9
+  },
+  {
+   "ay": "2017-08",
+   "Beklentiyi karsilamadi": 10.3,
+   "Eksik veya yanlis urun": 17.9,
+   "Gec teslimat": 6.0,
+   "Kalite / arizali": 13.7,
+   "Teslim edilmedi": 45.3,
+   "Urun tanitima uymuyor": 6.8
+  },
+  {
+   "ay": "2017-09",
+   "Beklentiyi karsilamadi": 5.5,
+   "Eksik veya yanlis urun": 25.3,
+   "Gec teslimat": 4.3,
+   "Kalite / arizali": 9.1,
+   "Teslim edilmedi": 48.6,
+   "Urun tanitima uymuyor": 7.1
+  },
+  {
+   "ay": "2017-10",
+   "Beklentiyi karsilamadi": 7.4,
+   "Eksik veya yanlis urun": 26.7,
+   "Gec teslimat": 5.3,
+   "Kalite / arizali": 10.5,
+   "Teslim edilmedi": 45.3,
+   "Urun tanitima uymuyor": 4.9
+  },
+  {
+   "ay": "2017-11",
+   "Beklentiyi karsilamadi": 5.6,
+   "Eksik veya yanlis urun": 18.7,
+   "Gec teslimat": 7.2,
+   "Kalite / arizali": 4.8,
+   "Teslim edilmedi": 59.9,
+   "Urun tanitima uymuyor": 3.8
+  },
+  {
+   "ay": "2017-12",
+   "Beklentiyi karsilamadi": 7.7,
+   "Eksik veya yanlis urun": 19.9,
+   "Gec teslimat": 7.7,
+   "Kalite / arizali": 8.2,
+   "Teslim edilmedi": 50.4,
+   "Urun tanitima uymuyor": 6.1
+  },
+  {
+   "ay": "2018-01",
+   "Beklentiyi karsilamadi": 6.9,
+   "Eksik veya yanlis urun": 20.8,
+   "Gec teslimat": 8.6,
+   "Kalite / arizali": 7.3,
+   "Teslim edilmedi": 51.2,
+   "Urun tanitima uymuyor": 5.3
+  },
+  {
+   "ay": "2018-02",
+   "Beklentiyi karsilamadi": 5.1,
+   "Eksik veya yanlis urun": 16.4,
+   "Gec teslimat": 11.2,
+   "Kalite / arizali": 4.1,
+   "Teslim edilmedi": 59.3,
+   "Urun tanitima uymuyor": 4.0
+  },
+  {
+   "ay": "2018-03",
+   "Beklentiyi karsilamadi": 5.0,
+   "Eksik veya yanlis urun": 15.0,
+   "Gec teslimat": 10.9,
+   "Kalite / arizali": 4.5,
+   "Teslim edilmedi": 60.7,
+   "Urun tanitima uymuyor": 3.8
+  },
+  {
+   "ay": "2018-04",
+   "Beklentiyi karsilamadi": 9.9,
+   "Eksik veya yanlis urun": 25.0,
+   "Gec teslimat": 6.0,
+   "Kalite / arizali": 9.1,
+   "Teslim edilmedi": 43.8,
+   "Urun tanitima uymuyor": 6.2
+  },
+  {
+   "ay": "2018-05",
+   "Beklentiyi karsilamadi": 7.9,
+   "Eksik veya yanlis urun": 24.2,
+   "Gec teslimat": 5.1,
+   "Kalite / arizali": 9.0,
+   "Teslim edilmedi": 45.2,
+   "Urun tanitima uymuyor": 8.6
+  },
+  {
+   "ay": "2018-06",
+   "Beklentiyi karsilamadi": 12.4,
+   "Eksik veya yanlis urun": 28.2,
+   "Gec teslimat": 4.0,
+   "Kalite / arizali": 12.1,
+   "Teslim edilmedi": 33.6,
+   "Urun tanitima uymuyor": 9.6
+  },
+  {
+   "ay": "2018-07",
+   "Beklentiyi karsilamadi": 14.5,
+   "Eksik veya yanlis urun": 22.8,
+   "Gec teslimat": 3.8,
+   "Kalite / arizali": 7.8,
+   "Teslim edilmedi": 38.0,
+   "Urun tanitima uymuyor": 13.2
+  },
+  {
+   "ay": "2018-08",
+   "Beklentiyi karsilamadi": 8.4,
+   "Eksik veya yanlis urun": 24.1,
+   "Gec teslimat": 4.7,
+   "Kalite / arizali": 13.1,
+   "Teslim edilmedi": 40.3,
+   "Urun tanitima uymuyor": 9.4
+  }
+ ],
+ "ozet": {
+  "siparis": 99092,
+  "kalem": 112279,
+  "ciro": 15786204,
+  "musteri": 95774,
+  "satici": 3062,
+  "kategori": 74,
+  "pencere": [
+   "2017-01-05",
+   "2018-08-31"
+  ],
+  "ort_puan": 4.07,
+  "yorum_orani": 100.0,
+  "metin_orani": 43.4,
+  "gec_teslim_orani": 6.59,
+  "medyan_teslim_gun": 10.0,
+  "medyan_soz_gun": 23.0,
+  "sorunlu_ciro": 2802177,
+  "iade_ciro": 379828
+ },
+ "dogrulama": {
+  "orneklem": 100,
+  "uyum": 0.71,
+  "kesinlik": 0.958,
+  "duyarlilik": 0.708,
+  "somut_atama": 71,
+  "kacirilan": 26,
+  "yanlis": 3,
+  "kategori": [
+   {
+    "kategori": "BEKLENTI",
+    "gercek_adet": 2,
+    "yakalanan": 2,
+    "duyarlilik": 100.0,
+    "atanan_adet": 2,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "EKSIK",
+    "gercek_adet": 22,
+    "yakalanan": 11,
+    "duyarlilik": 50.0,
+    "atanan_adet": 11,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "FATURA",
+    "gercek_adet": 2,
+    "yakalanan": 2,
+    "duyarlilik": 100.0,
+    "atanan_adet": 2,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "GEC",
+    "gercek_adet": 7,
+    "yakalanan": 6,
+    "duyarlilik": 85.7,
+    "atanan_adet": 6,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "HASAR",
+    "gercek_adet": 3,
+    "yakalanan": 1,
+    "duyarlilik": 33.3,
+    "atanan_adet": 1,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "HIZMET",
+    "gercek_adet": 1,
+    "yakalanan": 0,
+    "duyarlilik": 0.0,
+    "atanan_adet": 0,
+    "kesinlik": null
+   },
+   {
+    "kategori": "IPTAL",
+    "gercek_adet": 1,
+    "yakalanan": 1,
+    "duyarlilik": 100.0,
+    "atanan_adet": 1,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "KALITE",
+    "gercek_adet": 13,
+    "yakalanan": 9,
+    "duyarlilik": 69.2,
+    "atanan_adet": 10,
+    "kesinlik": 90.0
+   },
+   {
+    "kategori": "TANITIM",
+    "gercek_adet": 10,
+    "yakalanan": 3,
+    "duyarlilik": 30.0,
+    "atanan_adet": 3,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "TEDARIK",
+    "gercek_adet": 1,
+    "yakalanan": 1,
+    "duyarlilik": 100.0,
+    "atanan_adet": 1,
+    "kesinlik": 100.0
+   },
+   {
+    "kategori": "TESLIM",
+    "gercek_adet": 34,
+    "yakalanan": 32,
+    "duyarlilik": 94.1,
+    "atanan_adet": 34,
+    "kesinlik": 94.1
+   }
+  ]
+ },
+ "kalibrasyon": [
+  {
+   "tahmin": 5.71,
+   "gerceklesen": 7.19
+  },
+  {
+   "tahmin": 7.18,
+   "gerceklesen": 7.01
+  },
+  {
+   "tahmin": 8.36,
+   "gerceklesen": 8.51
+  },
+  {
+   "tahmin": 9.91,
+   "gerceklesen": 9.63
+  },
+  {
+   "tahmin": 11.56,
+   "gerceklesen": 9.37
+  },
+  {
+   "tahmin": 12.9,
+   "gerceklesen": 10.33
+  },
+  {
+   "tahmin": 14.83,
+   "gerceklesen": 11.22
+  },
+  {
+   "tahmin": 17.46,
+   "gerceklesen": 13.04
+  },
+  {
+   "tahmin": 22.14,
+   "gerceklesen": 14.9
+  },
+  {
+   "tahmin": 38.4,
+   "gerceklesen": 28.82
+  }
+ ],
+ "pr_egrisi": [
+  {
+   "kesinlik": 12.0,
+   "duyarlilik": 100.0
+  },
+  {
+   "kesinlik": 12.1,
+   "duyarlilik": 99.3
+  },
+  {
+   "kesinlik": 12.2,
+   "duyarlilik": 98.5
+  },
+  {
+   "kesinlik": 12.3,
+   "duyarlilik": 97.1
+  },
+  {
+   "kesinlik": 12.3,
+   "duyarlilik": 96.0
+  },
+  {
+   "kesinlik": 12.4,
+   "duyarlilik": 94.8
+  },
+  {
+   "kesinlik": 12.5,
+   "duyarlilik": 94.0
+  },
+  {
+   "kesinlik": 12.7,
+   "duyarlilik": 93.1
+  },
+  {
+   "kesinlik": 12.8,
+   "duyarlilik": 92.1
+  },
+  {
+   "kesinlik": 12.8,
+   "duyarlilik": 90.8
+  },
+  {
+   "kesinlik": 13.0,
+   "duyarlilik": 90.1
+  },
+  {
+   "kesinlik": 13.1,
+   "duyarlilik": 89.1
+  },
+  {
+   "kesinlik": 13.2,
+   "duyarlilik": 88.0
+  },
+  {
+   "kesinlik": 13.4,
+   "duyarlilik": 87.1
+  },
+  {
+   "kesinlik": 13.5,
+   "duyarlilik": 86.0
+  },
+  {
+   "kesinlik": 13.6,
+   "duyarlilik": 84.8
+  },
+  {
+   "kesinlik": 13.7,
+   "duyarlilik": 83.8
+  },
+  {
+   "kesinlik": 13.8,
+   "duyarlilik": 82.3
+  },
+  {
+   "kesinlik": 13.9,
+   "duyarlilik": 80.9
+  },
+  {
+   "kesinlik": 14.1,
+   "duyarlilik": 79.8
+  },
+  {
+   "kesinlik": 14.3,
+   "duyarlilik": 78.9
+  },
+  {
+   "kesinlik": 14.3,
+   "duyarlilik": 77.3
+  },
+  {
+   "kesinlik": 14.5,
+   "duyarlilik": 76.0
+  },
+  {
+   "kesinlik": 14.6,
+   "duyarlilik": 74.5
+  },
+  {
+   "kesinlik": 14.6,
+   "duyarlilik": 72.8
+  },
+  {
+   "kesinlik": 14.8,
+   "duyarlilik": 71.8
+  },
+  {
+   "kesinlik": 15.0,
+   "duyarlilik": 70.4
+  },
+  {
+   "kesinlik": 15.1,
+   "duyarlilik": 68.9
+  },
+  {
+   "kesinlik": 15.3,
+   "duyarlilik": 67.6
+  },
+  {
+   "kesinlik": 15.5,
+   "duyarlilik": 66.3
+  },
+  {
+   "kesinlik": 15.7,
+   "duyarlilik": 65.1
+  },
+  {
+   "kesinlik": 15.9,
+   "duyarlilik": 63.8
+  },
+  {
+   "kesinlik": 16.1,
+   "duyarlilik": 62.3
+  },
+  {
+   "kesinlik": 16.2,
+   "duyarlilik": 60.5
+  },
+  {
+   "kesinlik": 16.4,
+   "duyarlilik": 59.1
+  },
+  {
+   "kesinlik": 16.7,
+   "duyarlilik": 57.6
+  },
+  {
+   "kesinlik": 17.1,
+   "duyarlilik": 56.5
+  },
+  {
+   "kesinlik": 17.4,
+   "duyarlilik": 55.1
+  },
+  {
+   "kesinlik": 17.6,
+   "duyarlilik": 53.3
+  },
+  {
+   "kesinlik": 18.0,
+   "duyarlilik": 52.0
+  },
+  {
+   "kesinlik": 18.2,
+   "duyarlilik": 50.3
+  },
+  {
+   "kesinlik": 18.6,
+   "duyarlilik": 48.7
+  },
+  {
+   "kesinlik": 19.0,
+   "duyarlilik": 47.0
+  },
+  {
+   "kesinlik": 19.2,
+   "duyarlilik": 45.0
+  },
+  {
+   "kesinlik": 19.7,
+   "duyarlilik": 43.3
+  },
+  {
+   "kesinlik": 20.1,
+   "duyarlilik": 41.3
+  },
+  {
+   "kesinlik": 20.7,
+   "duyarlilik": 39.8
+  },
+  {
+   "kesinlik": 21.4,
+   "duyarlilik": 38.2
+  },
+  {
+   "kesinlik": 21.9,
+   "duyarlilik": 36.2
+  },
+  {
+   "kesinlik": 22.8,
+   "duyarlilik": 34.4
+  },
+  {
+   "kesinlik": 23.6,
+   "duyarlilik": 32.4
+  },
+  {
+   "kesinlik": 24.8,
+   "duyarlilik": 30.6
+  },
+  {
+   "kesinlik": 25.9,
+   "duyarlilik": 28.4
+  },
+  {
+   "kesinlik": 27.4,
+   "duyarlilik": 26.3
+  },
+  {
+   "kesinlik": 28.9,
+   "duyarlilik": 23.8
+  },
+  {
+   "kesinlik": 31.4,
+   "duyarlilik": 21.6
+  },
+  {
+   "kesinlik": 34.8,
+   "duyarlilik": 19.2
+  },
+  {
+   "kesinlik": 39.6,
+   "duyarlilik": 16.4
+  },
+  {
+   "kesinlik": 47.4,
+   "duyarlilik": 13.2
+  },
+  {
+   "kesinlik": 58.4,
+   "duyarlilik": 8.3
+  },
+  {
+   "kesinlik": 100.0,
+   "duyarlilik": 0.1
+  }
+ ],
+ "model": {
+  "kesim": "2018-05-01",
+  "egitim": 73248,
+  "test": 25844,
+  "egitim_oran": 16.87,
+  "test_oran": 12.0,
+  "A": {
+   "Genel ortalama (temel)": {
+    "auc": null,
+    "pr_auc": 0.12,
+    "brier": 0.10799
+   },
+   "Saticinin gecmis orani (temel)": {
+    "auc": 0.5766,
+    "pr_auc": 0.1677,
+    "brier": 0.1066
+   },
+   "Lojistik regresyon": {
+    "auc": 0.6325,
+    "pr_auc": 0.266,
+    "brier": 0.10309,
+    "ust10": {
+     "oran": 29.9,
+     "lift": 2.49,
+     "yakalanan": 24.9
+    },
+    "ust20": {
+     "oran": 21.69,
+     "lift": 1.81,
+     "yakalanan": 36.1
+    }
+   },
+   "Gradyan artirma": {
+    "auc": 0.6367,
+    "pr_auc": 0.2662,
+    "brier": 0.10072,
+    "ust10": {
+     "oran": 28.82,
+     "lift": 2.4,
+     "yakalanan": 24.0
+    },
+    "ust20": {
+     "oran": 21.86,
+     "lift": 1.82,
+     "yakalanan": 36.4
+    }
+   }
+  },
+  "B": {
+   "Genel ortalama (temel)": {
+    "auc": null,
+    "pr_auc": 0.12,
+    "brier": 0.10799
+   },
+   "Saticinin gecmis orani (temel)": {
+    "auc": 0.5766,
+    "pr_auc": 0.1677,
+    "brier": 0.1066
+   },
+   "Lojistik regresyon": {
+    "auc": 0.6875,
+    "pr_auc": 0.3614,
+    "brier": 0.09321,
+    "ust10": {
+     "oran": 42.75,
+     "lift": 3.56,
+     "yakalanan": 35.6
+    },
+    "ust20": {
+     "oran": 28.71,
+     "lift": 2.39,
+     "yakalanan": 47.8
+    }
+   },
+   "Gradyan artirma": {
+    "auc": 0.7494,
+    "pr_auc": 0.4606,
+    "brier": 0.08346,
+    "ust10": {
+     "oran": 50.95,
+     "lift": 4.24,
+     "yakalanan": 42.5
+    },
+    "ust20": {
+     "oran": 32.89,
+     "lift": 2.74,
+     "yakalanan": 54.8
+    }
+   }
+  },
+  "onem": [
+   {
+    "ozellik": "Saticinin gecmis sorun orani",
+    "onem": 0.06634
+   },
+   {
+    "ozellik": "Kalem sayisi",
+    "onem": 0.02319
+   },
+   {
+    "ozellik": "Vaat edilen teslim suresi (gun)",
+    "onem": 0.00674
+   },
+   {
+    "ozellik": "Satici sayisi",
+    "onem": 0.00538
+   },
+   {
+    "ozellik": "Kargo tutari",
+    "onem": 0.00392
+   },
+   {
+    "ozellik": "Musteri ilinin gecmis orani",
+    "onem": 0.00286
+   },
+   {
+    "ozellik": "Urun tutari",
+    "onem": 0.00195
+   },
+   {
+    "ozellik": "Kategorinin gecmis sorun orani",
+    "onem": 0.00178
+   },
+   {
+    "ozellik": "Tekil urun sayisi",
+    "onem": 0.00076
+   },
+   {
+    "ozellik": "Odeme tipi",
+    "onem": 0.00069
+   },
+   {
+    "ozellik": "Satici ili",
+    "onem": 0.00038
+   },
+   {
+    "ozellik": "Kategori",
+    "onem": 0.00023
+   },
+   {
+    "ozellik": "Kargonun tutardaki payi",
+    "onem": 0.00021
+   },
+   {
+    "ozellik": "Ayni il (musteri-satici)",
+    "onem": 0.00012
+   }
+  ],
+  "ozellik_sayisi_A": 26
+ },
+ "korelasyon": {
+  "pearson": 0.84,
+  "pearson_p": 3.5e-06,
+  "spearman": 0.535,
+  "n": 20,
+  "gec_haric_min": 10.0,
+  "gec_haric_max": 15.89
+ },
+ "gec_katki": {
+  "gec_siparis": 6532,
+  "gec_sorunlu": 4129,
+  "gec_olmayan_sorunlu": 11332,
+  "gecin_sorun_payi": 26.7,
+  "gec_siparisin_sorun_orani": 63.2
+ }
+}

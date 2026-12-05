@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ürün İade ve İade Nedeni Analizi — Olist Pazaryeri</title>
+<meta name="description" content="99.092 siparişlik gerçek pazaryeri verisinde iade ve sorun oranlarının ürün, kategori, satıcı, kanal ve teslimat kırılımında analizi; iade nedenlerinin yorum metninden çıkarılması ve risk tahmini.">
+<style>
+:root{
+ --bg:#0b0a11; --bg2:#0f0e16; --panel:#14121d; --panel2:#191624; --cizgi:#2a2738;
+ --tx:#e8e6f0; --tx2:#b2bed6; --tx3:#8793ad;
+ --ac:#8b5cf6; --ac2:#22d3ee; --ac3:#f472b6; --w:#fbbf24; --ok:#34d399;
+ --ch-a:#8b5cf6; --ch-b:#22d3ee; --ch-c:#f472b6; --ch-w:#fbbf24;
+ --ch-grid:#2a2738; --ch-tx:#b2bed6; --ch-tx2:#8793ad; --ch-panel:#14121d; --ch-kontrast:#0b0a11;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);
+ font:400 16px/1.72 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.sar{max-width:900px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Outfit","Inter",-apple-system,"Segoe UI",sans-serif;line-height:1.22;letter-spacing:-.015em}
+h2{font-size:27px;margin:62px 0 14px;font-weight:650}
+h3{font-size:19px;margin:34px 0 10px;font-weight:600;color:var(--tx)}
+p{margin:0 0 15px}
+a{color:var(--ac2)}
+strong{color:#fff;font-weight:600}
+em{color:var(--tx2)}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.88em;
+ background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--ac2)}
+/* kapak */
+.kapak{background:
+  radial-gradient(1100px 440px at 8% -8%, rgba(139,92,246,.26), transparent 62%),
+  radial-gradient(760px 380px at 92% 4%, rgba(34,211,238,.13), transparent 60%),
+  linear-gradient(180deg,#120f1d 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--cizgi);padding:62px 0 42px}
+.etiket{display:inline-block;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+ color:var(--ac2);border:1px solid rgba(34,211,238,.34);border-radius:999px;padding:5px 13px;margin-bottom:22px}
+.kapak h1{font-size:clamp(30px,5.6vw,50px);margin:0 0 18px;font-weight:700}
+.kapak h1 span{color:var(--ac)}
+.ozet-cumle{font-size:17.5px;color:var(--tx2);max-width:700px;margin:0 0 30px}
+.kunye{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;
+ background:var(--cizgi);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;margin-top:28px}
+.kunye>div{background:var(--bg2);padding:15px 17px}
+.kunye dt{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.kunye dd{margin:0;font-size:14.5px;color:var(--tx);font-weight:500}
+.kunye dd small{display:block;color:var(--tx3);font-weight:400;font-size:12.5px;margin-top:3px}
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:26px 0 8px}
+.kpi>div{background:var(--panel);border:1px solid var(--cizgi);border-radius:12px;padding:16px 17px}
+.kpi .d{font:650 27px/1.1 "Outfit","Inter",sans-serif;color:var(--ac);letter-spacing:-.02em}
+.kpi .d.c2{color:var(--ac2)} .kpi .d.c3{color:var(--ac3)} .kpi .d.cw{color:var(--w)}
+.kpi .e{font-size:12.5px;color:var(--tx3);margin-top:5px;line-height:1.45}
+/* icindekiler */
+.toc{background:var(--panel);border:1px solid var(--cizgi);border-radius:13px;padding:20px 24px;margin:34px 0}
+.toc h2{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);margin:0 0 12px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+.toc li{margin:5px 0;font-size:14.5px}
+.toc a{color:var(--tx2);text-decoration:none}
+.toc a:hover{color:var(--ac2)}
+/* kutular */
+.kutu{background:var(--panel);border:1px solid var(--cizgi);border-left:3px solid var(--ac);
+ border-radius:10px;padding:16px 20px;margin:22px 0}
+.kutu.uyari{border-left-color:var(--w)}
+.kutu.iyi{border-left-color:var(--ok)}
+.kutu.dikkat{border-left-color:var(--ac3)}
+.kutu p:last-child{margin-bottom:0}
+.kutu .bas{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--ac);margin-bottom:7px;font-weight:600}
+.kutu.uyari .bas{color:var(--w)} .kutu.iyi .bas{color:var(--ok)} .kutu.dikkat .bas{color:var(--ac3)}
+/* tablo */
+.tablo{overflow-x:auto;margin:20px 0;border:1px solid var(--cizgi);border-radius:11px;
+ -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:540px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{background:var(--panel2);font-weight:600;color:var(--tx);font-size:12.5px;
+ letter-spacing:.04em;position:sticky;top:0}
+td.s,th.s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(139,92,246,.05)}
+caption{caption-side:bottom;text-align:left;padding:10px 13px;font-size:12.5px;color:var(--tx3)}
+/* grafik */
+figure{margin:26px 0;background:var(--panel);border:1px solid var(--cizgi);border-radius:13px;
+ padding:18px 20px 14px}
+figcaption{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);
+ margin-bottom:14px;font-weight:600}
+svg.grafik{display:block;width:100%;height:auto}
+figure svg.grafik[viewBox^="0 0 380"]{max-width:430px;margin:0 auto}
+figure .not{margin:10px 0 0;font-size:13.5px;color:var(--tx2);line-height:1.6}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+li::marker{color:var(--ac)}
+.ayrac{height:1px;background:var(--cizgi);margin:52px 0;border:0}
+footer{border-top:1px solid var(--cizgi);margin-top:64px;padding:30px 0 56px;
+ color:var(--tx3);font-size:13.5px}
+@media(max-width:720px){
+ body{font-size:15.5px}
+ h2{font-size:23px;margin-top:48px}
+ .toc ol{columns:1}
+ figure{overflow-x:auto;padding:14px 14px 10px}
+ figure svg.grafik[viewBox^="0 0 790"]{min-width:640px}
+ figure svg.grafik[viewBox^="0 0 380"]{min-width:0}
+ figcaption,figure .not{position:sticky;left:0;max-width:calc(100vw - 70px)}
+ figure:has(svg.grafik[viewBox^="0 0 790"]) figcaption::after{content:" ⟷ yana kaydırın";color:var(--ac2);letter-spacing:0;text-transform:none;font-weight:400}
+}
+@media print{
+ body{background:#fff;color:#111} .toc{display:none}
+ figure,.kutu,.kpi>div{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="kapak"><div class="sar">
+ <span class="etiket">E-ticaret &amp; operasyon analitiği · vaka çalışması</span>
+ <h1>Ürün İade ve <span>İade Nedeni</span> Analizi</h1>
+ <p class="ozet-cumle">Brezilyalı bir pazaryerinin 99 092 gerçek siparişinde iade ve sorun
+ oranlarını ürün, kategori, satıcı, kanal ve teslimat kırılımında ölçtüm; iade nedenlerini
+ 43 052 müşteri yorumundan çıkardım ve hangi müdahalenin kaç siparişe dokunacağını hesapladım.</p>
+ <dl class="kunye">
+  <div><dt>Veri dönemi</dt><dd>5 Ocak 2017 – 31 Ağustos 2018<small>604 gün</small></dd></div>
+  <div><dt>Veri kaynağı</dt><dd>Olist Brazilian E-Commerce<small>CC BY-NC-SA 4.0 · gerçek, anonimleştirilmiş</small></dd></div>
+  <div><dt>Analiz birimi</dt><dd>Sipariş<small>99 092 sipariş · 112 279 kalem</small></dd></div>
+ </dl>
+</div></header>
+
+<main class="sar">
+
+<div class="kpi">
+ <div><div class="d">%2,59</div>
+   <div class="e">iade göstergesi oranı<br>(sipariş bazlı, dar tanım)</div></div>
+ <div><div class="d c3">%15,6</div>
+   <div class="e">sorunlu sipariş oranı<br>(geniş tanım)</div></div>
+ <div><div class="d cw">%63,2</div>
+   <div class="e">geç teslim edilen siparişlerin<br>sorunla sonuçlanma oranı</div></div>
+ <div><div class="d c2">%26,7</div>
+   <div class="e">tüm sorunların geç teslimden<br>gelen payı — geri kalanı değil</div></div>
+</div>
+
+<nav class="toc">
+ <h2>İçindekiler</h2>
+ <ol>
+  <li><a href="#ozet">Yönetici özeti</a></li>
+  <li><a href="#veri">Veri kapsamı ve sözlüğü</a></li>
+  <li><a href="#tanim">İade nasıl tanımlandı</a></li>
+  <li><a href="#temizlik">Temizlik ve kayıt ayrımları</a></li>
+  <li><a href="#oran">Oranın payı ve paydası</a></li>
+  <li><a href="#kirilim">Kırılımlar</a></li>
+  <li><a href="#neden">İade nedenleri</a></li>
+  <li><a href="#model">İade riski tahmini</a></li>
+  <li><a href="#kokneden">Kök neden hipotezleri</a></li>
+  <li><a href="#oneri">Öneriler</a></li>
+  <li><a href="#sinir">Sınırlamalar</a></li>
+ </ol>
+</nav>
+
+<h2 id="ozet">Yönetici özeti</h2>
+
+<p>Bu çalışmanın en önemli bulgusu tek bir cümlede özetlenebilir: <strong>bu pazaryerinde iade ve
+şikâyetin oynak kısmı tamamen teslimat performansından geliyor, sabit kısmı ise üründen ve ilandan.</strong>
+Bunlar iki ayrı sorun ve iki ayrı ekibin işi.</p>
+
+<p>Aylık sorunlu sipariş oranı %11,3 ile %23,8 arasında gidip geliyor. Geç teslim edilen
+siparişleri dışarıda bıraktığınızda bu aralık %10,0 –
+%15,9'a iniyor ve bütün tepe noktaları kayboluyor. 2018 Martında oran
+%23,8'e çıkmıştı; aynı ayın geç teslim oranı %18,4'tü. Geç teslimler çıkarıldığında o ayın
+oranı %13,6, yani normal seviyesinde.</p>
+
+<p>Buna karşılık geç teslim <em>her şeyi</em> açıklamıyor ve bu ayrım kritik. Geç teslim edilen
+6 532 siparişin %63,2'si
+sorunla sonuçlanıyor — çok yüksek bir oran. Ama bunlar tüm sorunlu siparişlerin yalnızca
+%26,7'sini oluşturuyor. Geri kalan
+11 332 sorunlu sipariş zamanında, hatta çoğu erken teslim edilmişti.
+Teslimatı mükemmel hale getirseniz bile sorunların dörtte üçü yerinde kalır.</p>
+
+<div class="kutu">
+<span class="bas">Üç sayı, üç farklı cevap</span>
+<p>"İade oranımız kaç?" sorusunun tek bir cevabı yok. Bu veride dar tanımla
+<strong>%2,59</strong> (sipariş bazlı),
+<strong>%1,93</strong> (ürün adedi bazlı) ve
+<strong>%2,41</strong> (ciro bazlı) çıkıyor. Üçü de doğru, üçü de
+farklı soruya cevap veriyor. Ciro bazlı oranın sipariş bazlıya yakın ama adet bazlının belirgin düşük
+olması, sorunun pahalı ve tek kalemli siparişlerde yoğunlaştığını söylüyor.</p>
+</div>
+
+<p>Diğer bulgular:</p>
+<ul>
+ <li><strong>Sipariştaki kalem sayısı, fiyattan daha güçlü bir ayırt edici.</strong> Tek kalemli siparişlerin
+ %13,4'i sorunlu; dört ve üzeri kalemlilerde bu %36,5. Sipariş tutarı aynı yönde ama daha
+ yumuşak hareket ediyor (%11,9 → %21,1).</li>
+ <li><strong>Satıcılar arasındaki fark, kategoriler arasındakinden büyük.</strong> En az 50 siparişi olan
+ 424 satıcının medyan sorun oranı %13,7; en kötü
+ onda birlik dilim siparişlerin %5,7'ini alıp tüm sorunların
+ %10,9'ini üretiyor.</li>
+ <li><strong>En sık neden "ürün hiç gelmedi".</strong> Nedeni belirlenebilen şikâyetlerin
+ %42,1'i teslim edilmemiş ürünle ilgili. Bu bir ürün kalitesi sorunu değil,
+ lojistik ve iletişim sorunu.</li>
+ <li><strong>Sipariş anında iade riskini tahmin etmek zor.</strong> Gradyan artırma modeli test döneminde
+ 0,6367 AUC veriyor; en riskli %10'u seçtiğinizde sorun
+ oranı %28,8 (genelin
+ 2,4 katı). Teslimat gerçekleştikten sonra
+ aynı model 0,7494 AUC'ye çıkıyor — yani bilgi
+ teslimatta, siparişin kendisinde değil.</li>
+</ul>
+
+<div class="kutu uyari">
+<span class="bas">Bu veri setinde iade alanı yok</span>
+<p>Olist verisinde "iade edildi" diye bir alan ve iade nedeni kodu <strong>bulunmuyor</strong>. Bu raporda
+"iade göstergesi" ve "sorunlu sipariş" ölçüleri, sipariş durumundan ve müşteri yorumlarının metninden
+<strong>türetildi</strong>. Nasıl türetildiği bir sonraki bölümde adım adım yazılı; nedenlerin ne kadar
+doğru çıkarıldığı ise elle etiketlenmiş ayrı bir örnekle ölçüldü
+(kesinlik %95,8, duyarlılık %70,8). Gerçek bir iade
+sisteminden gelen rakamlar bunlardan farklı olur.</p>
+</div>
+
+<hr class="ayrac">
+<h2 id="veri">Veri kapsamı ve sözlüğü</h2>
+
+<p>Veri seti <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank"
+rel="noopener">Olist Brazilian E-Commerce Public Dataset</a>, CC BY-NC-SA 4.0 lisansıyla yayımlanmış.
+Olist, Brezilya'da küçük satıcıları büyük pazaryerlerine bağlayan bir platform; veri gerçek ticari
+kayıtlardan oluşuyor ve anonimleştirilmiş (mağaza adları Game of Thrones hanelerinin adlarıyla
+değiştirilmiş, bu yüzden yorumlarda "lannister" ve "stark" geçiyor).</p>
+
+<p>Dokuz ilişkili tablodan sekizi kullanıldı; coğrafi koordinat tablosu analize girmedi. Ham veride
+99.441 sipariş var. Analiz penceresi olarak <strong>5 Ocak 2017 – 31 Ağustos 2018</strong> seçildi:
+2016'nın son çeyreği yalnızca 329 sipariş içeren bir pilot dönem, Eylül–Ekim 2018'de ise 20 sipariş var ve
+hiçbiri teslim edilmemiş — veri orada kesiliyor. Bu 349 sipariş dışarıda bırakıldı, geriye
+99 092 sipariş kaldı.</p>
+
+<div class="kpi">
+ <div><div class="d">99 092</div><div class="e">sipariş</div></div>
+ <div><div class="d c2">112 279</div><div class="e">sipariş kalemi</div></div>
+ <div><div class="d c3">95 774</div><div class="e">tekil müşteri</div></div>
+ <div><div class="d">3 062</div><div class="e">satıcı</div></div>
+ <div><div class="d c2">74</div><div class="e">ürün kategorisi</div></div>
+ <div><div class="d cw">15,8 mn</div><div class="e">BRL ciro (ürün + kargo)</div></div>
+</div>
+
+<h3>Veri sözlüğü</h3>
+<p>Brifte istenen alanların her biri aşağıda; iade durumu ve iade nedeni dışında hepsi veride hazır geliyor.</p>
+<div class="tablo"><table>
+<thead><tr><th>Tablo</th><th>Alan</th><th>Tip</th><th>Açıklama</th><th>Kapsam</th></tr></thead>
+<tbody><tr><td>Sipariş</td><td><code>order_id</code></td><td>Metin</td><td>Siparişin tekil kimliği. Analiz birimi budur: oranların paydası sipariş sayısıdır.</td><td>99.092 tekil</td></tr><tr><td>Sipariş</td><td><code>order_status</code></td><td>Kategorik</td><td>delivered, canceled, unavailable, shipped, invoiced, processing, created, approved.</td><td>8 değer</td></tr><tr><td>Sipariş</td><td><code>order_purchase_timestamp</code></td><td>Tarih-saat</td><td>Siparişin verildiği an. Dönem kırılımları ve eğitim/test ayrımı buna göre yapılır.</td><td>2017-01-05 – 2018-08-31</td></tr><tr><td>Sipariş</td><td><code>order_delivered_customer_date</code></td><td>Tarih-saat</td><td>Müşteriye teslim anı. Teslim süresi ve gecikme bundan türetilir.</td><td>%2,9'u boş (teslim edilmemiş)</td></tr><tr><td>Sipariş</td><td><code>order_estimated_delivery_date</code></td><td>Tarih-saat</td><td>Satın alma anında müşteriye söz verilen son teslim tarihi. Sipariş anında bilindiği için modelde kullanılabilir.</td><td>medyan 23 gün sonrası</td></tr><tr><td>Ürün</td><td><code>product_id</code></td><td>Metin</td><td>Ürünün tekil kimliği. Sipariş düzeyine indirgenirken siparişin ilk kalemi ana ürün sayılır.</td><td>32.951 tekil ürün</td></tr><tr><td>Ürün</td><td><code>product_category_name</code></td><td>Kategorik</td><td>Ürün kategorisi; İngilizce çeviri tablosuyla eşleştirildi. Boş olanlar "Kategorisi boş" olarak ayrı tutuldu.</td><td>73 kategori + boş</td></tr><tr><td>Ürün</td><td><code>product_weight_g / length / height / width</code></td><td>Sayısal</td><td>Ağırlık ve ölçüler. Hacim üçünün çarpımı olarak hesaplandı.</td><td>2 kayıtta boş</td></tr><tr><td>Ürün</td><td><code>product_photos_qty, product_description_lenght</code></td><td>Sayısal</td><td>İlan kalitesinin vekili: fotoğraf sayısı ve açıklama uzunluğu.</td><td>%1,9'u boş</td></tr><tr><td>Kalem</td><td><code>order_item_id</code></td><td>Sayısal</td><td>Sipariş içindeki sıra numarası. Sipariş başına kalem sayısı buradan gelir.</td><td>112.279 kalem</td></tr><tr><td>Kalem</td><td><code>price</code></td><td>Sayısal (BRL)</td><td>Kalemin ürün bedeli. Sipariş tutarı = ürün bedelleri + kargo.</td><td>toplam 15,8 mn BRL</td></tr><tr><td>Kalem</td><td><code>freight_value</code></td><td>Sayısal (BRL)</td><td>Kalemin kargo bedeli.</td><td>ortalama payı %20</td></tr><tr><td>Kalem</td><td><code>seller_id</code></td><td>Metin</td><td>Satıcı. Pazaryeri olduğu için satıcı, kalite farkının ana kaynaklarından biri.</td><td>3.062 satıcı</td></tr><tr><td>Müşteri</td><td><code>customer_unique_id</code></td><td>Metin</td><td>Kişi bazında tekil kimlik (customer_id her siparişte değişir).</td><td>95.774 kişi</td></tr><tr><td>Müşteri</td><td><code>customer_state</code></td><td>Kategorik</td><td>Müşterinin eyaleti. Coğrafi kırılım ve teslimat mesafesi vekili.</td><td>27 eyalet</td></tr><tr><td>Ödeme</td><td><code>payment_type</code></td><td>Kategorik</td><td>credit_card, boleto, voucher, debit_card. Kanal alanı olmadığı için kanal vekili olarak kullanıldı.</td><td>4 tip</td></tr><tr><td>Ödeme</td><td><code>payment_installments</code></td><td>Sayısal</td><td>Taksit sayısı.</td><td>1–24</td></tr><tr><td>İade</td><td><code>— (yok)</code></td><td>—</td><td style="color:var(--w)">Veri setinde iade durumu ve iade nedeni alanı yoktur. Bu iki alan yorum metni ve sipariş durumundan türetildi; ayrıntısı "İade nasıl tanımlandı" bölümünde.</td><td>türetilmiş</td></tr><tr><td>Yorum</td><td><code>review_score</code></td><td>Sayısal 1–5</td><td>Teslimattan sonra gönderilen ankete verilen puan. Siparişlerin %100'ünde var.</td><td>ortalama 4,07</td></tr><tr><td>Yorum</td><td><code>review_comment_message / title</code></td><td>Serbest metin</td><td>Portekizce müşteri yorumu. Neden sınıflandırmasının tek kaynağı.</td><td>%43,4'ünde dolu</td></tr></tbody>
+<caption>Tutarlar Brezilya reali (BRL). Kargo bedeli kalem düzeyinde dağıtılmış olarak geliyor.</caption>
+</table></div>
+
+<hr class="ayrac">
+<h2 id="tanim">İade nasıl tanımlandı</h2>
+
+<p>Bu bölüm raporun en önemli kısmı, çünkü buradaki tanım bütün sayıları belirliyor. Veride iade alanı
+olmadığı için iki ölçü kurdum ve ikisini de baştan sona ayrı ayrı raporladım.</p>
+
+<h3>Dar tanım: iade göstergesi</h3>
+<p>Siparişin ya hiç gerçekleşmediği ya da müşterinin açıkça geri verme / değişim talep ettiği durumlar.
+Üç bileşeni var:</p>
+<ul>
+ <li><code>order_status = canceled</code> — iptal edilmiş sipariş (580 kayıt,
+ bunların 70'i kargoya verildikten sonra iptal edilmiş)</li>
+ <li><code>order_status = unavailable</code> — satıcı tedarik edememiş
+ (602 kayıt)</li>
+ <li>Yorum metninde açık iade / değişim / para iadesi talebi — <code>devolver</code>, <code>devolução</code>,
+ <code>estorno</code>, <code>reembolso</code>, <code>troca</code> ve türevleri
+ (1 508 kayıt). "İade etmek zorunda kalmadım" gibi olumsuz
+ kalıplar ayrıca dışlandı.</li>
+</ul>
+
+<h3>Geniş tanım: sorunlu sipariş</h3>
+<p>Dar tanıma ek olarak <strong>1 veya 2 puan verilmiş</strong> siparişler. Bu, "müşteri memnun kalmadı ve
+bunu kayda geçirdi" ölçüsü. İade talebine dönüşmemiş ama operasyonel bir maliyeti olan her şeyi
+kapsıyor.</p>
+
+<div class="kutu dikkat">
+<span class="bas">Neden iki ölçü</span>
+<p>Dar tanım gerçek bir iade sayısına daha yakın ama eksik: iade eden ama yorum yazmayan müşteriyi
+göremiyor (%56,6'ı yorum metni bırakmıyor). Geniş tanım daha kapsayıcı ama içinde
+iade olmayan şikâyetler de var. Gerçek iade oranı neredeyse kesinlikle bu ikisinin arasında bir yerde.
+Rapor boyunca kırılımlarda ikisi de gösteriliyor; eğilim ikisinde de aynı yöne gidiyor.</p>
+</div>
+
+<hr class="ayrac">
+<h2 id="temizlik">Temizlik ve kayıt ayrımları</h2>
+
+<p>Brifte istenen ayrımların her biri ayrı bayrak olarak tutuldu; hiçbiri silinmedi, çünkü hepsi ayrı bir
+soruya cevap veriyor.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Kayıt türü</th><th class="s">Adet</th><th class="s">Pay</th><th>Nasıl ayrıldı ve ne yapıldı</th></tr></thead>
+<tbody>
+<tr><td>Teslim edilmiş</td><td class="s">96 211</td>
+    <td class="s">%97,09</td>
+    <td>Normal akış. Teslim süresi ve gecikme yalnızca bunlarda hesaplanabiliyor.</td></tr>
+<tr><td>İptal</td><td class="s">580</td>
+    <td class="s">%0,59</td>
+    <td>İkiye ayrıldı: kargoya verilmeden iptal (510) ve
+    sevk sonrası iptal (70). İkincisi fiilen iadeye en yakın kayıt türü.</td></tr>
+<tr><td>Tedarik edilemedi</td><td class="s">602</td>
+    <td class="s">%0,61</td>
+    <td>Ayrı tutuldu. Bu siparişlerin kalem kaydı yok, bu yüzden adet ve ciro bazlı oranlara girmiyorlar —
+    tablolardaki farkın sebebi bu.</td></tr>
+<tr><td>Akıbeti açık</td><td class="s">1 699</td>
+    <td class="s">%1,71</td>
+    <td>Kargoda, faturalanmış veya işlemde kalmış siparişler. Sonucu bilinmediği için başarısız
+    sayılmadılar; paydada kalıyorlar.</td></tr>
+<tr><td>Kalemsiz sipariş</td><td class="s">739</td>
+    <td class="s">%0,75</td>
+    <td>Ürün satırı hiç oluşmamış kayıtlar (çoğu tedarik edilemeyen). Tutar ve kategori gerektiren
+    hesaplardan düşüyorlar.</td></tr>
+<tr><td>Çok kalemli sipariş</td><td class="s">9 767</td>
+    <td class="s">%9,86</td>
+    <td>Kısmi iade burada olurdu; veri bunu ayırt etmeye izin vermiyor. Kalem sayısı ayrı bir değişken
+    olarak kırılımlara ve modele girdi.</td></tr>
+<tr><td>Çok satıcılı sipariş</td><td class="s">1 274</td>
+    <td class="s">%1,29</td>
+    <td>Tek siparişin parçalı gelmesi demek; "eksik ürün" şikâyetlerinin bir kısmının yapısal sebebi.</td></tr>
+<tr><td>Mükerrer sipariş</td><td class="s">142</td>
+    <td class="s">%0,14</td>
+    <td>Aynı müşteri + aynı ürün, 7 gün içinde tekrar. Silinmediler: sorun oranları
+    (%16,2) genelden
+    (%15,6) anlamlı biçimde farklı değil, yani sistematik bir çift
+    kayıt değil gerçek tekrar alım gibi duruyorlar.</td></tr>
+<tr><td>Nedeni belirtilmemiş şikâyet</td><td class="s">3 669</td>
+    <td class="s">%3,70</td>
+    <td>Düşük puan verilmiş ama yorum yazılmamış siparişler. Nedeni "bilinmiyor" kovasında ayrı duruyor,
+    diğer nedenlere dağıtılmadı.</td></tr>
+</tbody>
+<caption>Paylar 99 092 siparişlik analiz penceresine göre. Kategoriler çakışabilir.</caption>
+</table></div>
+
+<p>Uç değerlerde silme yapılmadı. Teslim süresi dağılımının üst ucunda 209 güne kadar kayıt var; bunlar
+veri hatası değil, gerçekten çok geç teslim edilmiş siparişler ve analizin asıl konusu oldukları için
+tutuldular.</p>
+
+<hr class="ayrac">
+<h2 id="oran">Oranın payı ve paydası</h2>
+
+<p>İade oranı tek bir sayı değil. Aynı payı üç farklı paydaya bölünce üç farklı rakam çıkıyor ve bunları
+karıştırmak, raporlamada en sık yapılan hatalardan biri.</p>
+
+<figure><figcaption>İade oranının üç ölçüsü</figcaption><svg class="grafik" viewBox="0 0 790 290" width="100%" role="img" aria-label="Iade oraninin siparis, urun adedi ve ciro bazinda karsilastirmasi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="170" y1="210.0" x2="740" y2="210.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="164.0" y="213.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="170" y1="165.0" x2="740" y2="165.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="164.0" y="168.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">5%</text><line x1="170" y1="120.0" x2="740" y2="120.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="164.0" y="123.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">10%</text><line x1="170" y1="75.0" x2="740" y2="75.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="164.0" y="78.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">15%</text><line x1="170" y1="30.0" x2="740" y2="30.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="164.0" y="33.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">20%</text><text x="265.0" y="228.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Sipariş bazlı</text><rect x="196.0" y="186.7" width="62" height="23.3" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="227.0" y="180.7" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%2,59</text><text x="227.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2.563</text><text x="227.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="227.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">99.092</text><rect x="272.0" y="69.6" width="62" height="140.4" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="303.0" y="63.6" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%15,6</text><text x="303.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">15.461</text><text x="303.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="303.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">99.092</text><text x="455.0" y="228.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Ürün adedi bazlı</text><rect x="386.0" y="192.6" width="62" height="17.4" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="417.0" y="186.6" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%1,93</text><text x="417.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2.162</text><text x="417.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="417.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">112.279</text><rect x="462.0" y="57.5" width="62" height="152.5" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="493.0" y="51.5" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%16,94</text><text x="493.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">19.017</text><text x="493.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="493.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">112.279</text><text x="645.0" y="228.0" font-size="10.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Ciro bazlı</text><rect x="576.0" y="188.3" width="62" height="21.7" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="607.0" y="182.3" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%2,41</text><text x="607.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">379.828</text><text x="607.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="607.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">15.786.204</text><rect x="652.0" y="50.2" width="62" height="159.8" rx="3" fill="var(--ch-b,#22d3ee)"/><text x="683.0" y="44.2" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%17,75</text><text x="683.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">2.802.177</text><text x="683.0" y="254.0" font-size="7" fill="var(--ch-grid,#2a2738)" text-anchor="middle">─────────</text><text x="683.0" y="264.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">15.786.204</text><rect x="14" y="43" width="11" height="11" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="31.0" y="52.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Dar tanım</text><text x="31.0" y="64.0" font-size="10" fill="var(--ch-tx2,#8793ad)" text-anchor="start">(iade göstergesi)</text><rect x="14" y="77" width="11" height="11" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="31.0" y="86.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="start" font-weight="600">Geniş tanım</text><text x="31.0" y="98.0" font-size="10" fill="var(--ch-tx2,#8793ad)" text-anchor="start">(sorunlu sipariş)</text><text x="14.0" y="148.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Aynı pay, üç farklı payda.</text><text x="14.0" y="161.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Oranlar birbirinin yerine</text><text x="14.0" y="174.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">kullanılamaz.</text><text x="170.0" y="280.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Her sütunun altında: pay / payda</text></svg><p class="not">Dar tanımda ciro bazlı oran (%2,41) sipariş bazlıya (%2,59) yakın, ama adet bazlı oran (%1,93) belirgin düşük. Sebep: sorunlu siparişler ortalamadan daha az kalem içeriyor ama kalem başına daha pahalı. Tedarik edilemeyen siparişlerin kalem kaydı olmadığı için adet paydasına hiç girmiyorlar.</p></figure>
+
+<div class="tablo"><table>
+<thead><tr><th>Tanım</th><th class="s">Sipariş bazlı</th><th class="s">Ürün adedi bazlı</th><th class="s">Ciro bazlı</th></tr></thead>
+<tbody><tr><td>İade göstergesi (dar)</td><td class="s">%2,59<br><small style="color:var(--tx3)">2 563 / 99 092</small></td><td class="s">%1,93<br><small style="color:var(--tx3)">2 162 / 112 279</small></td><td class="s">%2,41<br><small style="color:var(--tx3)">379 828 / 15 786 204 BRL</small></td></tr><tr><td>Sorunlu sipariş (geniş)</td><td class="s">%15,60<br><small style="color:var(--tx3)">15 461 / 99 092</small></td><td class="s">%16,94<br><small style="color:var(--tx3)">19 017 / 112 279</small></td><td class="s">%17,75<br><small style="color:var(--tx3)">2 802 177 / 15 786 204 BRL</small></td></tr><tr style="color:var(--tx3)"><td>— yalnızca iptal</td><td class="s">%0,59<br><small style="color:var(--tx3)">580 / 99 092</small></td><td class="s">%0,47<br><small style="color:var(--tx3)">527 / 112 279</small></td><td class="s">%0,65<br><small style="color:var(--tx3)">102 497 / 15 786 204 BRL</small></td></tr><tr style="color:var(--tx3)"><td>— yalnızca tedarik edilemeyen</td><td class="s">%0,61<br><small style="color:var(--tx3)">602 / 99 092</small></td><td class="s">%0,00<br><small style="color:var(--tx3)">0 / 112 279</small></td><td class="s">%0,00<br><small style="color:var(--tx3)">0 / 15 786 204 BRL</small></td></tr><tr style="color:var(--tx3)"><td>— yalnızca açık iade talebi</td><td class="s">%1,52<br><small style="color:var(--tx3)">1 508 / 99 092</small></td><td class="s">%1,50<br><small style="color:var(--tx3)">1 683 / 112 279</small></td><td class="s">%1,81<br><small style="color:var(--tx3)">285 220 / 15 786 204 BRL</small></td></tr></tbody>
+<caption>Her hücrede oran, altında pay ve payda. Alt satırlar dar tanımın bileşenleri; toplamları dar
+tanımı vermez çünkü bir sipariş birden fazla koşulu sağlayabilir.</caption>
+</table></div>
+
+<div class="kutu">
+<span class="bas">Hangisi ne zaman</span>
+<p><strong>Sipariş bazlı</strong> oran müşteri hizmetleri yükünü ölçer: kaç dosya açılacak.
+<strong>Ürün adedi bazlı</strong> oran depo ve ters lojistik yükünü ölçer: kaç parça geri gelecek.
+<strong>Ciro bazlı</strong> oran finansal etkiyi ölçer: ne kadar gelir risk altında. Bu veride geniş
+tanımın ciro bazlı oranı %17,75, yani
+2,80 milyon BRL'lik ciro şikâyetle ilişkili siparişlerden geliyor.</p>
+</div>
+
+<hr class="ayrac">
+<h2 id="kirilim">Kırılımlar</h2>
+
+<h3>Teslimat: tek başına en güçlü ayırt edici</h3>
+
+<figure><figcaption>Söz verilen tarihe göre teslimat ve sorun oranı</figcaption><svg class="grafik" viewBox="0 0 790 256" width="100%" role="img" aria-label="Teslimat gecikmesine gore sorunlu siparis orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="60" y1="200.0" x2="760" y2="200.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="54.0" y="203.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="60" y1="142.0" x2="760" y2="142.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="54.0" y="145.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">30%</text><line x1="60" y1="84.0" x2="760" y2="84.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="54.0" y="87.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">60%</text><line x1="60" y1="26.0" x2="760" y2="26.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="54.0" y="29.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">90%</text><rect x="78.0" y="181.5" width="64.0" height="18.5" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.82"/><text x="110.0" y="175.5" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%10</text><text x="110.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">15+ gün erken</text><text x="110.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=34.693</text><rect x="178.0" y="181.6" width="64.0" height="18.4" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.82"/><text x="210.0" y="175.6" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%10</text><text x="210.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">8-14 gün erken</text><text x="210.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=36.353</text><rect x="278.0" y="179.5" width="64.0" height="20.5" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.82"/><text x="310.0" y="173.5" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%11</text><text x="310.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">3-7 gün erken</text><text x="310.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=14.324</text><rect x="378.0" y="175.8" width="64.0" height="24.2" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.82"/><text x="410.0" y="169.8" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%13</text><text x="410.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">0-2 gün erken</text><text x="410.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=4.302</text><rect x="478.0" y="136.2" width="64.0" height="63.8" rx="3" fill="var(--ch-c,#f472b6)" opacity="1"/><text x="510.0" y="130.2" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%33</text><text x="510.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">1-3 gün gec</text><text x="510.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=1.869</text><rect x="578.0" y="67.8" width="64.0" height="132.2" rx="3" fill="var(--ch-c,#f472b6)" opacity="1"/><text x="610.0" y="61.8" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%68</text><text x="610.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">4-7 gün gec</text><text x="610.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=1.802</text><rect x="678.0" y="45.9" width="64.0" height="154.1" rx="3" fill="var(--ch-c,#f472b6)" opacity="1"/><text x="710.0" y="39.9" font-size="11" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">%80</text><text x="710.0" y="215.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">7+ gün gec</text><text x="710.0" y="227.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">n=2.860</text><line x1="460.0" y1="20" x2="460.0" y2="204" stroke="var(--ch-w,#fbbf24)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="466.0" y="30.0" font-size="9.5" fill="var(--ch-w,#fbbf24)" text-anchor="start">söz verilen tarih</text><text x="60.0" y="246.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Teslimat, söz verilen tarihe göre · y: sorunlu sipariş oranı</text></svg><p class="not">Söz verilen tarihten önce teslim edilen siparişlerde sorun oranı %9,5 civarında sabit. Tarih geçildiği anda tablo değişiyor: 1–3 gün gecikmede %33, 4–7 günde %68, bir haftadan fazlasında %80. Erken teslimatta ek kazanç yok — 15 gün erken ile 8 gün erken arasında fark yok. Önemli olan sözün tutulması.</p></figure>
+
+<p>Bu grafiğin pratik anlamı şu: <strong>müşteri hız değil, söz bekliyor.</strong> 15 günden fazla erken
+teslim edilen siparişlerin sorun oranı %9,6, 3–7 gün erken olanlarınki %10,6 — aradaki
+fark yok denecek kadar küçük. Ama söz verilen tarih bir gün geçildiğinde oran üç katına çıkıyor.</p>
+
+<p>Mutlak teslim süresi de aynı yöne işaret ediyor ama daha zayıf: 0–3 günde teslim edilenlerde
+%7,5, 30 günü aşanlarda %66,4. İkisi birlikte okunduğunda, uzun teslim süresinin kendisi
+değil, <em>tahmin edilemeyen</em> teslim süresi sorun üretiyor.</p>
+
+<figure><figcaption>Aylık seyir</figcaption><svg class="grafik" viewBox="0 0 790 250" width="100%" role="img" aria-label="Aylik sorun ve gecikme oranlari" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="52" y1="180.0" x2="762" y2="180.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="46.0" y="183.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="52" y1="128.7" x2="762" y2="128.7" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="46.0" y="131.9" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">10%</text><line x1="52" y1="77.3" x2="762" y2="77.3" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="46.0" y="80.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">20%</text><line x1="52" y1="26.0" x2="762" y2="26.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="46.0" y="29.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">30%</text><polyline points="52.0,92.7 89.4,90.9 126.7,99.8 164.1,95.7 201.5,107.3 238.8,109.5 276.2,111.3 313.6,115.6 350.9,111.1 388.3,107.4 425.7,78.7 463.1,90.4 500.4,95.6 537.8,67.3 575.2,57.9 612.5,109.6 649.9,115.2 687.3,122.0 724.6,118.6 762.0,118.2" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="2.2" stroke-linejoin="round"/><polyline points="52.0,165.6 89.4,165.6 126.7,157.9 164.1,147.7 201.5,165.1 238.8,165.1 276.2,166.1 313.6,165.6 350.9,158.4 388.3,159.5 425.7,118.4 463.1,143.0 500.4,151.8 537.8,109.2 575.2,85.5 612.5,157.4 649.9,147.1 687.3,173.8 724.6,163.1 762.0,149.2" fill="none" stroke="var(--ch-c,#f472b6)" stroke-width="2.2" stroke-linejoin="round"/><polyline points="52.0,163.3 89.4,154.9 126.7,161.1 164.1,166.8 201.5,163.8 238.8,167.3 276.2,165.3 313.6,164.0 350.9,167.5 388.3,165.4 425.7,165.2 463.1,168.3 500.4,166.4 537.8,164.9 575.2,169.3 612.5,170.2 649.9,169.4 687.3,171.7 724.6,166.1 762.0,166.1" fill="none" stroke="var(--ch-b,#22d3ee)" stroke-width="2.2" stroke-linejoin="round"/><text x="52.0" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">17/01</text><text x="164.1" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">17/04</text><text x="276.2" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">17/07</text><text x="388.3" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">17/10</text><text x="500.4" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">18/01</text><text x="612.5" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">18/04</text><text x="724.6" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">18/07</text><text x="762.0" y="195.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">18/08</text><rect x="52" y="210" width="11" height="11" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="69.0" y="219.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Sorunlu sipariş oranı</text><rect x="267" y="210" width="11" height="11" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="284.0" y="219.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Geç teslim oranı</text><rect x="482" y="210" width="11" height="11" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="499.0" y="219.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">İade göstergesi oranı</text><text x="52.0" y="238.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Siparişin verildiği aya göre · 2017-01 – 2018-08</text></svg><p class="not">Sorunlu sipariş oranı ile geç teslim oranı neredeyse aynı şekli çiziyor (Pearson r = 0,84; n = 20 ay). 2017 Kasım (Black Friday) ve 2018 Şubat–Mart tepeleri, geç teslim oranının sırasıyla %12 ve %18,4'e çıktığı aylar. İade göstergesi oranı ise bütün dönem boyunca %2–3 bandında, çok daha durağan.</p></figure>
+
+<div class="kutu uyari">
+<span class="bas">Korelasyon nedensellik değil</span>
+<p>Aylık r = 0,84 güçlü bir birliktelik ama bu, gecikmenin
+şikâyete <em>yol açtığını</em> kanıtlamaz. İki uyarı: (1) bu bir toplulaştırılmış (aylık) korelasyon, kişi
+düzeyinde aynı güçte olmayabilir; (2) üçüncü bir etken ikisini birden yükseltiyor olabilir — kampanya
+dönemlerinde hem lojistik zorlanıyor hem de yeni ve daha az deneyimli müşteriler alışveriş yapıyor.
+Gerçek testi "Doğrulama planı" bölümünde.</p>
+</div>
+
+<h3>Sipariş yapısı</h3>
+<div class="tablo"><table>
+<thead><tr><th>Kırılım</th><th>Bant</th><th class="s">Sipariş</th><th class="s">Sorunlu</th><th class="s">İade göstergesi</th></tr></thead>
+<tbody><tr><td>Kalem sayısı</td><td>1 kalem</td><td class="s">88 586</td><td class="s">%13,45</td><td class="s">%1,81</td></tr><tr><td></td><td>2 kalem</td><td class="s">7 491</td><td class="s">%27,29</td><td class="s">%2,27</td></tr><tr><td></td><td>3 kalem</td><td class="s">1 317</td><td class="s">%31,21</td><td class="s">%2,51</td></tr><tr><td></td><td>4+ kalem</td><td class="s">959</td><td class="s">%36,50</td><td class="s">%2,61</td></tr><tr><td>Sipariş tutarı</td><td>0–50 BRL</td><td class="s">16 809</td><td class="s">%11,93</td><td class="s">%1,53</td></tr><tr><td></td><td>50–100 BRL</td><td class="s">29 956</td><td class="s">%13,80</td><td class="s">%1,67</td></tr><tr><td></td><td>100–200 BRL</td><td class="s">31 576</td><td class="s">%15,16</td><td class="s">%1,74</td></tr><tr><td></td><td>200–400 BRL</td><td class="s">14 000</td><td class="s">%18,05</td><td class="s">%2,41</td></tr><tr><td></td><td>400+ BRL</td><td class="s">6 012</td><td class="s">%21,11</td><td class="s">%3,08</td></tr><tr><td>Ödeme tipi (kanal vekili)</td><td>Hediye çeki / kupon</td><td class="s">3 123</td><td class="s">%18,22</td><td class="s">%4,61</td></tr><tr><td></td><td>Kredi kartı</td><td class="s">74 721</td><td class="s">%15,60</td><td class="s">%2,52</td></tr><tr><td></td><td>Boleto (havale fişi)</td><td class="s">19 721</td><td class="s">%15,35</td><td class="s">%2,54</td></tr><tr><td></td><td>Banka kartı</td><td class="s">1 525</td><td class="s">%13,70</td><td class="s">%2,36</td></tr></tbody>
+<caption>Hediye çeki ile ödenen siparişlerde iade göstergesi oranı %4,61 ile diğerlerinin
+yaklaşık iki katı; ancak bu grup yalnızca 3 123 sipariş ve çoğu kısmi ödeme olduğu için tek başına
+bir kanal okuması sayılmamalı.</caption>
+</table></div>
+
+<div class="kutu dikkat">
+<span class="bas">Kanal alanı yok</span>
+<p>Brifte kanal bazlı kırılım isteniyor ama Olist verisinde edinim veya satış kanalı alanı
+<strong>yok</strong>. Ödeme tipi ve satıcı–müşteri coğrafyası vekil olarak kullanıldı ve her tabloda böyle
+etiketlendi. Bunlar gerçek kanal değildir; uydurulmuş kanal adları kullanmaktansa eksikliği belirtmeyi
+tercih ettim.</p>
+</div>
+
+<h3>Kategori</h3>
+<figure><figcaption>En yüksek sorun oranlı 14 kategori</figcaption><svg class="grafik" viewBox="0 0 790 334" width="100%" role="img" aria-label="Kategori bazinda sorunlu siparis orani" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="196.0" y1="18" x2="196.0" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="196.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="292.9" y1="18" x2="292.9" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="292.9" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%5</text><line x1="389.8" y1="18" x2="389.8" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="389.8" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%10</text><line x1="486.8" y1="18" x2="486.8" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="486.8" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%15</text><line x1="583.7" y1="18" x2="583.7" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="583.7" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%20</text><line x1="680.6" y1="18" x2="680.6" y2="286" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="680.6" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%25</text><line x1="498.4" y1="18" x2="498.4" y2="286" stroke="var(--ch-w,#fbbf24)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="503.4" y="298.0" font-size="9" fill="var(--ch-w,#fbbf24)" text-anchor="start">genel ortalama %15,6</text><text x="188.0" y="33.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Ofis mobilyası</text><rect x="196" y="25.5" width="452.6" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="25.5" width="55.4" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="655.6" y="35.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%23,35</text><text x="748.0" y="35.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=1.259</text><text x="188.0" y="52.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Kategorisi boş</text><rect x="196" y="44.5" width="394.9" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="44.5" width="50.8" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="597.9" y="54.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%20,37</text><text x="748.0" y="54.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=1.414</text><text x="188.0" y="71.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Ev tekstili</text><rect x="196" y="63.5" width="343.1" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="63.5" width="32.6" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="546.1" y="73.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%17,7</text><text x="748.0" y="73.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=9.306</text><text x="188.0" y="90.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mobilya & dekor</text><rect x="196" y="82.5" width="331.5" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="82.5" width="33.0" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="534.5" y="92.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%17,1</text><text x="748.0" y="92.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=6.305</text><text x="188.0" y="109.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Bilgisayar aksesuarı</text><rect x="196" y="101.5" width="324.3" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="101.5" width="46.7" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="527.3" y="111.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%16,73</text><text x="748.0" y="111.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=6.642</text><text x="188.0" y="128.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Telefon</text><rect x="196" y="120.5" width="316.9" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="120.5" width="43.6" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="519.9" y="130.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%16,35</text><text x="748.0" y="130.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=4.172</text><text x="188.0" y="147.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Bebek</text><rect x="196" y="139.5" width="314.6" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="139.5" width="41.1" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="517.6" y="149.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%16,23</text><text x="748.0" y="149.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=2.828</text><text x="188.0" y="166.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Saat & hediye</text><rect x="196" y="158.5" width="310.0" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="158.5" width="43.2" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="513.0" y="168.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%15,99</text><text x="748.0" y="168.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=5.596</text><text x="188.0" y="185.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Yapı malzemesi</text><rect x="196" y="177.5" width="296.0" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="177.5" width="41.9" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="499.0" y="187.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%15,27</text><text x="748.0" y="187.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=740</text><text x="188.0" y="204.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Oto</text><rect x="196" y="196.5" width="291.5" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="196.5" width="35.7" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="494.5" y="206.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%15,04</text><text x="748.0" y="206.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=3.869</text><text x="188.0" y="223.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Küçük ev aleti</text><rect x="196" y="215.5" width="287.5" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="215.5" width="52.5" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="490.5" y="225.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%14,83</text><text x="748.0" y="225.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=627</text><text x="188.0" y="242.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Konsol & oyun</text><rect x="196" y="234.5" width="286.7" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="234.5" width="44.4" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="489.7" y="244.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%14,79</text><text x="748.0" y="244.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=1.048</text><text x="188.0" y="261.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Elektronik</text><rect x="196" y="253.5" width="281.9" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="253.5" width="29.1" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="484.9" y="263.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%14,54</text><text x="748.0" y="263.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=2.538</text><text x="188.0" y="280.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Müzik aleti</text><rect x="196" y="272.5" width="270.2" height="12" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><rect x="196" y="272.5" width="62.2" height="12" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="473.2" y="282.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%13,94</text><text x="748.0" y="282.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=624</text><rect x="196" y="306" width="11" height="11" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="213.0" y="315.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Geniş tanım: sorunlu sipariş</text><rect x="426" y="306" width="11" height="11" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="443.0" y="315.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Dar tanım: iade göstergesi</text></svg><p class="not">Ofis mobilyası %23,4 ile başı çekiyor; en düşük kategoriler kitap (%8,5) ve valiz–çanta (%9,4). Dikkat: dar tanım (açık iade göstergesi, turkuaz) kategoriler arasında geniş tanım kadar değişmiyor — yani kategoriler şikâyet sıklığında ayrışıyor, resmî iade talebinde pek değil.</p></figure>
+
+<p>Hacimli ve kırılgan ürünlerin üst sıralarda olması beklenen bir sonuç: ofis mobilyası, ev tekstili,
+mobilya ve dekor ilk dörtte. "Kategorisi boş" grubunun %20,4 ile ikinci sırada olması ise
+kendi başına bir bulgu — kategori bilgisi eksik olan 1 414 siparişin ilan kalitesinin de düşük
+olması muhtemel.</p>
+
+<h3>Satıcı</h3>
+<figure><figcaption>Satıcıların sorun oranı dağılımı</figcaption><svg class="grafik" viewBox="0 0 380 280" width="100%" role="img" aria-label="Saticilarin sorun orani dagilimi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="54" y1="230.0" x2="330" y2="230.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="233.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0</text><line x1="54" y1="178.5" x2="330" y2="178.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="181.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">31</text><line x1="54" y1="127.0" x2="330" y2="127.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="130.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">62</text><line x1="54" y1="75.5" x2="330" y2="75.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="78.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">93</text><line x1="54" y1="24.0" x2="330" y2="24.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="27.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">124</text><rect x="54.8" y="211.8" width="19.6" height="18.2" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="76.0" y="135.6" width="19.6" height="94.4" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="97.3" y="64.3" width="19.6" height="165.7" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="118.5" y="46.1" width="19.6" height="183.9" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="139.7" y="115.7" width="19.6" height="114.3" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="161.0" y="165.4" width="19.6" height="64.6" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="182.2" y="198.5" width="19.6" height="31.5" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="203.4" y="221.7" width="19.6" height="8.3" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="224.6" y="226.7" width="19.6" height="3.3" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="245.9" y="220.1" width="19.6" height="9.9" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="267.1" y="226.7" width="19.6" height="3.3" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="288.3" y="230.0" width="19.6" height="0.0" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><rect x="309.6" y="228.3" width="19.6" height="1.7" rx="1.5" fill="var(--ch-a,#8b5cf6)" opacity="0.9"/><line x1="126.7" y1="20" x2="126.7" y2="230" stroke="var(--ch-w,#fbbf24)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="131.7" y="30.0" font-size="9" fill="var(--ch-w,#fbbf24)" text-anchor="start">medyan %13,7</text><text x="54.0" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><text x="107.1" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%10</text><text x="160.2" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%20</text><text x="213.2" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%30</text><text x="266.3" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%40</text><text x="319.4" y="245.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%50</text><text x="192.0" y="264.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">Satıcının sorunlu sipariş oranı · 424 satıcı (≥50 sipariş)</text></svg><p class="not">En az 50 siparişi olan 424 satıcı. Dağılımın sağ kuyruğu uzun: medyan %13,7 iken bazı satıcılar %40'ın üzerinde. Bu, kategori ortalamalarının gizlediği bir farklılık.</p></figure>
+
+<p>En kötü onda birlik satıcı dilimi, siparişlerin %5,7'ini
+alıyor ama tüm sorunlu siparişlerin %10,9'ini üretiyor. Ürün düzeyinde
+yoğunlaşma daha da keskin: en az 20 siparişi olan 584 ürün içinde sorun oranı
+%82,1'e kadar çıkan tekil ürünler var.</p>
+
+<h3>Coğrafya</h3>
+<p>Müşterinin eyaleti belirgin fark yaratıyor: Maranhão'da %23,0, Rio de Janeiro'da
+%21,6, buna karşılık São Paulo'da %13,5. Satıcıların büyük kısmı São Paulo'da
+yoğunlaştığı için bu büyük ölçüde mesafe ve teslimat süresiyle açıklanabilir — ama aynı anda gelir
+düzeyi, adres kalitesi ve kargo altyapısı da değişiyor, yani tek başına mesafe etkisi diye okunamaz.</p>
+
+<hr class="ayrac">
+<h2 id="neden">İade nedenleri</h2>
+
+<p>Veride neden kodu olmadığı için nedenler 43 052 Portekizce müşteri yorumundan çıkarıldı.
+Yöntem kural tabanlı: her neden için bir kalıp kümesi (düzenli ifade) tanımlandı, metinler aksan
+işaretlerinden arındırılıp küçük harfe çevrildi, kalıplar özelden genele sıralandı ve ilk eşleşen ana
+neden sayıldı. Gizlilik açısından yorum metinleri yalnızca yerelde işlendi, rapora tekil müşteriye ait
+hiçbir metin alınmadı; veri setinin kendisi zaten anonimleştirilmiş.</p>
+
+<figure><figcaption>Sorunlu siparişlerde neden dağılımı</figcaption><svg class="grafik" viewBox="0 0 790 358" width="100%" role="img" aria-label="Sorun nedenlerinin dagilimi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><text x="226.0" y="32.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Teslim edilmedi</text><rect x="234" y="24.0" width="407.1" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="648.1" y="34.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%23,8  (3.679)</text><text x="226.0" y="52.0" font-size="10" fill="var(--ch-tx2,#8793ad)" text-anchor="end">Metinden ayırt edilemedi</text><rect x="234" y="44.0" width="378.2" height="12.5" rx="2.5" fill="#4b5878"/><text x="619.2" y="54.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%22,1  (3.418)</text><text x="226.0" y="72.0" font-size="10" fill="var(--ch-tx2,#8793ad)" text-anchor="end">Neden belirtilmemiş (yorum yok)</text><rect x="234" y="64.0" width="365.7" height="12.5" rx="2.5" fill="#4b5878"/><text x="606.7" y="74.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%21,4  (3.305)</text><text x="226.0" y="92.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Eksik / yanlış ürün</text><rect x="234" y="84.0" width="166.6" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="407.6" y="94.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%9,7  (1.506)</text><text x="226.0" y="112.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Beklentiyi karşılamadı</text><rect x="234" y="104.0" width="64.7" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="305.7" y="114.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%3,8  (585)</text><text x="226.0" y="132.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Kalite / arızalı</text><rect x="234" y="124.0" width="64.3" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="305.3" y="134.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%3,8  (582)</text><text x="226.0" y="152.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Geç teslimat</text><rect x="234" y="144.0" width="60.4" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="301.4" y="154.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%3,5  (546)</text><text x="226.0" y="172.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Ürün tanıtıma uymuyor</text><rect x="234" y="164.0" width="50.8" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="291.8" y="174.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%3,0  (459)</text><text x="226.0" y="192.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hasarlı geldi</text><rect x="234" y="184.0" width="38.7" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="279.7" y="194.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2,3  (349)</text><text x="226.0" y="212.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">İptal (sipariş durumu)</text><rect x="234" y="204.0" width="38.1" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="279.1" y="214.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2,2  (345)</text><text x="226.0" y="232.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Tedarik edilemedi (sipariş durumu)</text><rect x="234" y="224.0" width="38.0" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="279.0" y="234.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%2,2  (343)</text><text x="226.0" y="252.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Müşteri hizmeti</text><rect x="234" y="244.0" width="12.0" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="253.0" y="254.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0,7  (109)</text><text x="226.0" y="272.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Fatura / belge</text><rect x="234" y="264.0" width="11.8" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="252.8" y="274.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0,7  (106)</text><text x="226.0" y="292.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Beden / ölçü uyumsuz</text><rect x="234" y="284.0" width="7.5" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="248.5" y="294.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0,4  (68)</text><text x="226.0" y="312.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Stok yok</text><rect x="234" y="304.0" width="6.7" height="12.5" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="247.7" y="314.0" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="start">%0,4  (61)</text><text x="226.0" y="340.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">Gri = neden bilinmiyor</text><text x="234.0" y="340.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">· toplam sorunlu siparişin %43,5'i</text></svg><p class="not">En sık neden, ürünün hiç ulaşmaması. Gri çubuklar nedenin bilinmediği kayıtlar: yorum yazılmamış (%21,4) veya metinden ayırt edilememiş (%22,1). Bu iki kova diğer nedenlere dağıtılmadı — dağıtmak, var olmayan bir kesinlik yaratırdı.</p></figure>
+
+<h3>Sınıflandırıcı ne kadar doğru</h3>
+
+<p>Kural tabanlı bir sınıflandırıcının çıktısına, doğruluğu ölçülmeden güvenilmez. Ölçmek için şunu
+yaptım: kalıplar, 42 numaralı tohumla çekilen 100 yorumluk bir <em>geliştirme</em> örneği okunarak
+yazıldı. Sonra kalıplar dondurulup, o örneğin dışından 100 yorumluk ikinci bir örnek çekildi ve tek tek
+elle etiketlendi. Aşağıdaki sayılar bu ikinci, <strong>modelin görmediği</strong> örneğe ait.</p>
+
+<div class="kpi">
+ <div><div class="d">%95,8</div>
+  <div class="e">kesinlik<br>atanan 71 etiketin doğruluğu</div></div>
+ <div><div class="d c3">%70,8</div>
+  <div class="e">duyarlılık<br>gerçek nedeni yakalama</div></div>
+ <div><div class="d c2">26</div>
+  <div class="e">kayıt "ayırt edilemedi"<br>kovasına düştü</div></div>
+ <div><div class="d cw">3</div>
+  <div class="e">kayıt yanlış<br>etiketlendi</div></div>
+</div>
+
+<figure><figcaption>Kategori bazında kesinlik ve duyarlılık</figcaption><svg class="grafik" viewBox="0 0 790 252" width="100%" role="img" aria-label="Neden siniflandiricisinin dogrulamasi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="176.0" y1="18" x2="176.0" y2="200" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="176.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%0</text><line x1="272.0" y1="18" x2="272.0" y2="200" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="272.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%25</text><line x1="368.0" y1="18" x2="368.0" y2="200" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="368.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%50</text><line x1="464.0" y1="18" x2="464.0" y2="200" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="464.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%75</text><line x1="560.0" y1="18" x2="560.0" y2="200" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="560.0" y="13.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">%100</text><text x="168.0" y="41.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Eksik / yanlış ürün</text><rect x="176" y="27.0" width="384.0" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="566.0" y="35.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%100</text><rect x="176" y="39.0" width="192.0" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="374.0" y="47.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%50</text><text x="646.0" y="41.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=22</text><text x="168.0" y="71.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Geç teslimat</text><rect x="176" y="57.0" width="384.0" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="566.0" y="65.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%100</text><rect x="176" y="69.0" width="329.1" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="511.1" y="77.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%86</text><text x="646.0" y="71.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=7</text><text x="168.0" y="101.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Hasarlı geldi</text><rect x="176" y="87.0" width="384.0" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="566.0" y="95.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%100</text><rect x="176" y="99.0" width="127.9" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="309.9" y="107.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%33</text><text x="646.0" y="101.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=3</text><text x="168.0" y="131.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Kalite / arızalı</text><rect x="176" y="117.0" width="345.6" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="527.6" y="125.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%90</text><rect x="176" y="129.0" width="265.7" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="447.7" y="137.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%69</text><text x="646.0" y="131.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=13</text><text x="168.0" y="161.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Tanıtıma uymuyor</text><rect x="176" y="147.0" width="384.0" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="566.0" y="155.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%100</text><rect x="176" y="159.0" width="115.2" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="297.2" y="167.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%30</text><text x="646.0" y="161.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=10</text><text x="168.0" y="191.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Teslim edilmedi</text><rect x="176" y="177.0" width="361.3" height="10" rx="2" fill="var(--ch-a,#8b5cf6)"/><text x="543.3" y="185.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%94</text><rect x="176" y="189.0" width="361.3" height="10" rx="2" fill="var(--ch-b,#22d3ee)"/><text x="543.3" y="197.5" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">%94</text><text x="646.0" y="191.0" font-size="8.5" fill="var(--ch-tx2,#8793ad)" text-anchor="end">n=34</text><rect x="176" y="210" width="11" height="11" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="193.0" y="219.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Kesinlik (atanan doğru mu)</text><rect x="386" y="210" width="11" height="11" rx="2.5" fill="var(--ch-b,#22d3ee)"/><text x="403.0" y="219.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Duyarlılık (yakalandı mı)</text><text x="176.0" y="238.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">Elle etiketlenmiş 100 yorumluk ayrı doğrulama örneği</text></svg><p class="not">Hata dağılımı tek yönlü: sınıflandırıcı neredeyse hiç yanlış etiket vermiyor (kesinlik %90–100) ama çok sayıda şikâyeti kaçırıyor. Eksik/yanlış ürün şikâyetlerinin yarısını, tanıtıma uymayan ürün şikâyetlerinin ise yalnızca üçte birini yakalıyor.</p></figure>
+
+<div class="kutu uyari">
+<span class="bas">Bu, neden dağılımını nasıl eğiyor</span>
+<p>Hata tek yönlü olduğu için dağılım <strong>muhafazakâr</strong>: gösterilen paylar gerçek payların alt
+sınırı. En çok kaçırılan iki kategori "eksik / yanlış ürün" ve "ürün tanıtıma uymuyor" olduğundan,
+bu ikisinin gerçek payı raporda görünenin belirgin üzerinde. Yani ilan doğruluğu ve sipariş toplama
+kalitesi, grafikteki hâllerinden daha büyük sorunlar. "Teslim edilmedi" ise %94 duyarlılıkla yakalandığı
+için birinci sıradaki yeri sağlam.</p>
+</div>
+
+<h3>Neden kategoriye göre değişiyor</h3>
+<figure><figcaption>Kategori × neden dağılımı</figcaption><svg class="grafik" viewBox="0 0 790 352" width="100%" role="img" aria-label="Kategori ve neden kirilimi isi haritasi" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><text x="193.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Teslim</text><text x="193.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">edilmedi</text><text x="279.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Eksik /</text><text x="279.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">yanlış ürün</text><text x="365.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Beklentiyi</text><text x="365.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">karşılamadı</text><text x="451.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Kalite /</text><text x="451.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">arızalı</text><text x="537.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Geç</text><text x="537.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">teslimat</text><text x="623.0" y="38.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">Tanıtıma</text><text x="623.0" y="49.0" font-size="9" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">uymuyor</text><text x="142.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Oto</text><rect x="151.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="76.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%54</text><rect x="237.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.42"/><text x="279.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%19</text><rect x="323.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.15"/><text x="365.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><rect x="409.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.21"/><text x="451.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="495.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.23"/><text x="537.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%9</text><rect x="581.5" y="61.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.16"/><text x="623.0" y="76.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><text x="142.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Ev tekstili</text><rect x="151.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.90"/><text x="193.0" y="102.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%46</text><rect x="237.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.46"/><text x="279.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%22</text><rect x="323.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.31"/><text x="365.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%13</text><rect x="409.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.20"/><text x="451.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="495.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.19"/><text x="537.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="581.5" y="87.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.17"/><text x="623.0" y="102.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%6</text><text x="142.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Bilgisayar aks.</text><rect x="151.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.82"/><text x="193.0" y="128.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%41</text><rect x="237.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.43"/><text x="279.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%20</text><rect x="323.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.20"/><text x="365.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="409.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.30"/><text x="451.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%13</text><rect x="495.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.22"/><text x="537.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="581.5" y="113.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.27"/><text x="623.0" y="128.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%11</text><text x="142.0" y="154.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Mobilya & dekor</text><rect x="151.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.91"/><text x="193.0" y="154.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%46</text><rect x="237.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.64"/><text x="279.0" y="154.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%31</text><rect x="323.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.25"/><text x="365.0" y="154.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%10</text><rect x="409.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.14"/><text x="451.0" y="154.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%4</text><rect x="495.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.16"/><text x="537.0" y="154.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><rect x="581.5" y="139.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.14"/><text x="623.0" y="154.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%4</text><text x="142.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Sağlık & güzellik</text><rect x="151.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="180.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%56</text><rect x="237.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.40"/><text x="279.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%18</text><rect x="323.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.21"/><text x="365.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="409.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.16"/><text x="451.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><rect x="495.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.22"/><text x="537.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="581.5" y="165.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.17"/><text x="623.0" y="180.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><text x="142.0" y="206.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Ev gereçleri</text><rect x="151.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="206.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%47</text><rect x="237.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.51"/><text x="279.0" y="206.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%24</text><rect x="323.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.23"/><text x="365.0" y="206.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%9</text><rect x="409.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.23"/><text x="451.0" y="206.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%9</text><rect x="495.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.20"/><text x="537.0" y="206.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="581.5" y="191.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.14"/><text x="623.0" y="206.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%4</text><text x="142.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Spor & hobi</text><rect x="151.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="232.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%57</text><rect x="237.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.47"/><text x="279.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%22</text><rect x="323.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.16"/><text x="365.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%5</text><rect x="409.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.12"/><text x="451.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%2</text><rect x="495.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.21"/><text x="537.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="581.5" y="217.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.17"/><text x="623.0" y="232.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%6</text><text x="142.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Telefon</text><rect x="151.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.79"/><text x="193.0" y="258.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%40</text><rect x="237.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.48"/><text x="279.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%23</text><rect x="323.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.22"/><text x="365.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="409.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.35"/><text x="451.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%16</text><rect x="495.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.19"/><text x="537.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="581.5" y="243.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.19"/><text x="623.0" y="258.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><text x="142.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Oyuncak</text><rect x="151.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="284.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%47</text><rect x="237.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.40"/><text x="279.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%18</text><rect x="323.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.21"/><text x="365.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><rect x="409.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.29"/><text x="451.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%12</text><rect x="495.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.20"/><text x="537.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%7</text><rect x="581.5" y="269.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.21"/><text x="623.0" y="284.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%8</text><text x="142.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="end">Saat & hediye</text><rect x="151.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.92"/><text x="193.0" y="310.5" font-size="9.5" fill="#f4f2fb" text-anchor="middle" font-weight="600">%48</text><rect x="237.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.26"/><text x="279.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%10</text><rect x="323.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.27"/><text x="365.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%11</text><rect x="409.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.31"/><text x="451.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%13</text><rect x="495.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.17"/><text x="537.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%6</text><rect x="581.5" y="295.5" width="83" height="23" rx="3" fill="var(--ch-a,#8b5cf6)" opacity="0.28"/><text x="623.0" y="310.5" font-size="9.5" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">%12</text><text x="142.0" y="336.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">Satır toplamı %100</text><text x="150.0" y="336.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">· her kategorinin sorunlu siparişleri içindeki neden dağılımı (belirsizler hariç)</text></svg><p class="not">Her satır kendi içinde %100'e tamamlanır (nedeni bilinmeyenler hariç tutuldu). Telefon (%16) ve bilgisayar aksesuarında (%13) kalite/arıza payı diğerlerinin iki katı. Mobilya &amp; dekorda (%31) ve ev gereçlerinde (%24) eksik veya yanlış ürün öne çıkıyor — ikisi de çok parçalı ve renk/ölçü varyasyonu yüksek kategoriler. Sağlık &amp; güzellik ile spor ürünlerinde ise sorunların yarıdan fazlası ürünün hiç ulaşmaması.</p></figure>
+
+<hr class="ayrac">
+<h2 id="model">İade riski tahmini</h2>
+
+<p>Soru şu: bir sipariş <em>verildiği anda</em>, sorunla sonuçlanacağını önceden söyleyebilir miyiz?
+Bunu cevaplamak için iki model kurdum ve ikisini de aynı test dönemiyle değerlendirdim.</p>
+
+<h3>Zaman sızıntısı nasıl engellendi</h3>
+<p>Dört kural uygulandı:</p>
+<ol>
+ <li><strong>Takvim bazlı ayrım.</strong> Eğitim 73 248 sipariş (5 Ocak 2017 – 30 Nisan 2018),
+ test 25 844 sipariş (1 Mayıs – 31 Ağustos 2018). Rastgele ayrım kullanılmadı; rastgele ayrım
+ geleceği eğitime sızdırır.</li>
+ <li><strong>Geçmiş oranlar yalnızca eğitim penceresinden.</strong> Satıcının, kategorinin ve ilin geçmiş
+ sorun oranı eğitim döneminden hesaplandı, teste olduğu gibi taşındı. Test döneminin kendi oranları
+ hiçbir yerde kullanılmadı.</li>
+ <li><strong>Düzgünleştirme.</strong> Az siparişli satıcıların oranı genel ortalamaya çekildi
+ (<code>k = 50</code>), yoksa tek siparişli bir satıcı %0 veya %100 görünüp modeli yanıltırdı.</li>
+ <li><strong>Sipariş anında bilinmeyen hiçbir alan A modeline girmedi.</strong> Yorum, puan, gerçek teslim
+ tarihi ve gecikme dışarıda. Söz verilen teslim tarihi içeride, çünkü satın alma anında müşteriye
+ gösteriliyor.</li>
+</ol>
+
+<figure><figcaption>Model karşılaştırması</figcaption><svg class="grafik" viewBox="0 0 790 274" width="100%" role="img" aria-label="Model karsilastirmasi ROC AUC" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="64" y1="180.0" x2="700" y2="180.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="58.0" y="183.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0.0</text><line x1="64" y1="142.0" x2="700" y2="142.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="58.0" y="145.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0.2</text><line x1="64" y1="104.0" x2="700" y2="104.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="58.0" y="107.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0.4</text><line x1="64" y1="66.0" x2="700" y2="66.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="58.0" y="69.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0.6</text><line x1="64" y1="28.0" x2="700" y2="28.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="58.0" y="31.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0.8</text><line x1="64" y1="85.0" x2="700" y2="85.0" stroke="var(--ch-w,#fbbf24)" stroke-width="1.3" stroke-dasharray="4 3"/><text x="706.0" y="88.5" font-size="9" fill="var(--ch-w,#fbbf24)" text-anchor="start">0,5 = rastgele</text><text x="170.0" y="197.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Temel: satıcının</text><text x="170.0" y="209.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">geçmiş oranı</text><rect x="106.0" y="70.4" width="58" height="109.6" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="135.0" y="64.4" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,577</text><rect x="176.0" y="70.4" width="58" height="109.6" rx="3" fill="var(--ch-c,#f472b6)"/><text x="205.0" y="64.4" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,577</text><text x="382.0" y="197.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Lojistik</text><text x="382.0" y="209.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">regresyon</text><rect x="318.0" y="59.8" width="58" height="120.2" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="347.0" y="53.8" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,632</text><rect x="388.0" y="49.4" width="58" height="130.6" rx="3" fill="var(--ch-c,#f472b6)"/><text x="417.0" y="43.4" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,688</text><text x="594.0" y="197.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">Gradyan</text><text x="594.0" y="209.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle">artırma</text><rect x="530.0" y="59.0" width="58" height="121.0" rx="3" fill="var(--ch-a,#8b5cf6)"/><text x="559.0" y="53.0" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,637</text><rect x="600.0" y="37.6" width="58" height="142.4" rx="3" fill="var(--ch-c,#f472b6)"/><text x="629.0" y="31.6" font-size="10" fill="var(--ch-tx,#b2bed6)" text-anchor="middle" font-weight="600">0,749</text><rect x="64" y="228" width="11" height="11" rx="2.5" fill="var(--ch-a,#8b5cf6)"/><text x="81.0" y="237.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">A · Sipariş anında</text><rect x="294" y="228" width="11" height="11" rx="2.5" fill="var(--ch-c,#f472b6)"/><text x="311.0" y="237.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="start">B · Teslimattan sonra</text><text x="64.0" y="256.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">ROC AUC · test dönemi 2018-05 – 2018-08. 25.844 sipariş</text></svg><p class="not">A modeli siparişin verildiği anda karar vermek için; B modeli teslimat gerçekleştikten sonra, teşhis amaçlı. İkisi arasındaki fark bütünüyle teslimat performansı bilgisinden geliyor.</p></figure>
+
+<div class="tablo"><table>
+<thead><tr><th>Model</th><th class="s">AUC</th><th class="s">PR-AUC</th><th class="s">Brier</th>
+<th class="s">En riskli %10'da oran</th><th class="s">Kat</th><th class="s">Yakalanan</th></tr></thead>
+<tbody><tr><td>A · sipariş anında — Temel: satıcının geçmiş oranı</td><td class="s">0,5766</td><td class="s">0,1677</td><td class="s">0,1066</td><td class="s">—</td><td class="s">—</td><td class="s">—</td></tr><tr><td>A · sipariş anında — Lojistik regresyon</td><td class="s">0,6325</td><td class="s">0,266</td><td class="s">0,10309</td><td class="s">%29,9</td><td class="s">2,49×</td><td class="s">%24,9</td></tr><tr><td>A · sipariş anında — Gradyan artırma</td><td class="s">0,6367</td><td class="s">0,2662</td><td class="s">0,10072</td><td class="s">%28,8</td><td class="s">2,4×</td><td class="s">%24,0</td></tr><tr><td>B · teslimattan sonra — Temel: satıcının geçmiş oranı</td><td class="s">0,5766</td><td class="s">0,1677</td><td class="s">0,1066</td><td class="s">—</td><td class="s">—</td><td class="s">—</td></tr><tr><td>B · teslimattan sonra — Lojistik regresyon</td><td class="s">0,6875</td><td class="s">0,3614</td><td class="s">0,09321</td><td class="s">%42,8</td><td class="s">3,56×</td><td class="s">%35,6</td></tr><tr><td>B · teslimattan sonra — Gradyan artırma</td><td class="s">0,7494</td><td class="s">0,4606</td><td class="s">0,08346</td><td class="s">%51,0</td><td class="s">4,24×</td><td class="s">%42,5</td></tr></tbody>
+<caption>Test döneminde gerçek sorun oranı %12,00; rastgele bir sıralamada "en riskli
+%10" da bu oranı verirdi. AUC 0,5 rastgele demektir. Brier düşük olan iyi.</caption>
+</table></div>
+
+<p>Sonuç dürüstçe şu: <strong>sipariş anında tahmin zayıf.</strong> Gradyan artırma
+0,6367 AUC veriyor — rastgeleden iyi ama bir hedefleme
+kararını tek başına taşıyacak güçte değil. En riskli %10'u seçtiğinizde o dilimde sorun oranı
+%28,8 oluyor
+(2,4 kat) ve tüm sorunların
+%24,0'ini yakalıyorsunuz. Düşük maliyetli bir
+müdahale için (ör. proaktif bilgilendirme mesajı) bu yeterli olabilir; pahalı bir müdahale için değil.</p>
+
+<p>Teslimat gerçekleştikten sonra aynı model 0,7494
+AUC'ye çıkıyor ve en riskli %10'da oran %51,0'e yükseliyor.
+Bu fark, raporun ana tezini sayıyla tekrarlıyor: <strong>bilgi siparişte değil, teslimatta.</strong>
+Pratik karşılığı da var — gecikmeyi fark ettiğiniz an elinizde çok daha iyi bir risk sinyali oluyor.</p>
+
+<h3>Hangi değişkenler işe yarıyor</h3>
+<div class="tablo"><table>
+<thead><tr><th>#</th><th>Özellik</th><th class="s">Permütasyon önemi (AUC düşüşü)</th></tr></thead>
+<tbody><tr><td class="s">1</td><td>Saticinin gecmis sorun orani</td><td class="s">0,06634</td></tr><tr><td class="s">2</td><td>Kalem sayisi</td><td class="s">0,02319</td></tr><tr><td class="s">3</td><td>Vaat edilen teslim suresi (gun)</td><td class="s">0,00674</td></tr><tr><td class="s">4</td><td>Satici sayisi</td><td class="s">0,00538</td></tr><tr><td class="s">5</td><td>Kargo tutari</td><td class="s">0,00392</td></tr><tr><td class="s">6</td><td>Musteri ilinin gecmis orani</td><td class="s">0,00286</td></tr><tr><td class="s">7</td><td>Urun tutari</td><td class="s">0,00195</td></tr><tr><td class="s">8</td><td>Kategorinin gecmis sorun orani</td><td class="s">0,00178</td></tr><tr><td class="s">9</td><td>Tekil urun sayisi</td><td class="s">0,00076</td></tr><tr><td class="s">10</td><td>Odeme tipi</td><td class="s">0,00069</td></tr></tbody>
+<caption>A modeli, test kümesinden 8.000 kayıtlık örnek, 5 tekrar. Önem, özellik karıştırıldığında AUC'nin
+ne kadar düştüğünü gösterir.</caption>
+</table></div>
+
+<p>Satıcının geçmiş sorun oranı diğer bütün değişkenlerin toplamından baskın. İkinci sırada kalem sayısı
+var. Kategori ve ürün özellikleri (ağırlık, hacim, fotoğraf sayısı, açıklama uzunluğu) neredeyse hiç
+katkı vermiyor — yani risk, <em>ne satıldığında</em> değil <em>kimin sattığında</em> saklı.</p>
+
+<figure><figcaption>A modelinin kalibrasyonu</figcaption><svg class="grafik" viewBox="0 0 380 288" width="100%" role="img" aria-label="A modelinin kalibrasyonu" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><line x1="54" y1="250.0" x2="330" y2="250.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="253.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">0%</text><line x1="54" y1="193.5" x2="330" y2="193.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="196.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">11%</text><line x1="54" y1="137.0" x2="330" y2="137.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="140.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">21%</text><line x1="54" y1="80.5" x2="330" y2="80.5" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="83.7" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">32%</text><line x1="54" y1="24.0" x2="330" y2="24.0" stroke="var(--ch-grid,#2a2738)" stroke-width="1"/><text x="48.0" y="27.2" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="end">42%</text><line x1="54" y1="250" x2="330" y2="24" stroke="var(--ch-tx2,#8793ad)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6"/><circle cx="91.3" cy="211.5" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="100.9" cy="212.5" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="108.6" cy="204.5" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="118.8" cy="198.5" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="129.5" cy="199.9" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="138.3" cy="194.7" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="150.9" cy="190.0" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="168.1" cy="180.2" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="198.7" cy="170.3" r="4" fill="var(--ch-a,#8b5cf6)"/><circle cx="304.9" cy="95.8" r="4" fill="var(--ch-a,#8b5cf6)"/><polyline points="91.3,211.5 100.9,212.5 108.6,204.5 118.8,198.5 129.5,199.9 138.3,194.7 150.9,190.0 168.1,180.2 198.7,170.3 304.9,95.8" fill="none" stroke="var(--ch-a,#8b5cf6)" stroke-width="1.8" opacity="0.7"/><text x="192.0" y="270.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle">Tahmin edilen risk (%)</text><text x="14.0" y="137.0" font-size="9.5" fill="var(--ch-tx2,#8793ad)" text-anchor="middle" transform="rotate(-90,14,137.0)">Gerçekleşen oran (%)</text><text x="64.0" y="34.0" font-size="9" fill="var(--ch-tx2,#8793ad)" text-anchor="start">kesikli çizgi = kusursuz kalibrasyon</text></svg><p class="not">Model orta ve üst dilimlerde riski sistematik olarak fazla tahmin ediyor: en riskli dilimde %38,4 tahmin edip %28,8 gerçekleşme görüyor. Sebep, eğitim dönemindeki sorun oranının (%16,9) test dönemininkinden (%12,0) yüksek olması — yani platformun performansı 2018'de iyileşmiş. Mutlak olasılık kullanılacaksa model yeniden kalibre edilmeli; sıralama amacıyla kullanılacaksa sorun değil.</p></figure>
+
+<hr class="ayrac">
+<h2 id="kokneden">Kök neden hipotezleri ve doğrulama planı</h2>
+
+<p>Buraya kadarki her şey betimleyici. Aşağıdaki dört hipotez, verinin işaret ettiği <em>olası</em>
+mekanizmalar — hiçbiri bu veriyle kanıtlanmış değil. Her birinin yanında onu nasıl test edeceğim yazıyor.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Hipotez</th><th>Dayanak</th><th>Nasıl doğrulanır</th></tr></thead>
+<tbody>
+<tr>
+ <td><strong>H1.</strong> Gecikmenin kendisi değil, <em>haber verilmemesi</em> şikâyet üretiyor.</td>
+ <td>Geç teslimlerin %63'ü sorunlu. Yorumlarda en sık geçen ikinci tema, mağazadan yanıt alamamak.
+ Erken teslimatta ek kazanç olmaması da "beklenti yönetimi" okumasını destekliyor.</td>
+ <td>Gecikmesi tespit edilen siparişlerin yarısına proaktif bildirim gönderilen bir A/B testi. Birincil
+ ölçüt: 1–2 puan oranı. Aynı gecikme uzunluğunda karşılaştırma yapılmalı.</td>
+</tr>
+<tr>
+ <td><strong>H2.</strong> Satıcı farkı gerçek bir kalite farkı; kategori bileşiminden gelmiyor.</td>
+ <td>Satıcılar arası yayılım kategoriler arasındakinden geniş; model de satıcı geçmişini en güçlü
+ değişken buluyor.</td>
+ <td>Kategori ve sipariş tutarı sabit tutularak satıcı etkisinin tahmini (karma etkili model). Ayrıca aynı
+ ürünü satan farklı satıcıların karşılaştırılması — bu veride mümkün.</td>
+</tr>
+<tr>
+ <td><strong>H3.</strong> Çok kalemli siparişlerdeki yüksek oran, paketin parçalı gelmesinden
+ kaynaklanıyor.</td>
+ <td>4+ kalemli siparişlerde oran %36,5. "Eksik ürün" şikâyetleri bu grupta yoğunlaşıyor. Çok satıcılı
+ siparişler zaten ayrı kargolarla geliyor.</td>
+ <td>Kalem sayısı ile satıcı sayısı ayrıştırılarak oranların yeniden hesaplanması: tek satıcıdan 4 kalem
+ ile 4 satıcıdan 4 kalem aynı mı? Operasyon tarafında kargo takip numarası sayısıyla eşleştirme.</td>
+</tr>
+<tr>
+ <td><strong>H4.</strong> İlan kalitesi düşük olan ürünlerde "tanıtıma uymuyor" şikâyeti artıyor.</td>
+ <td>Kategorisi boş ürünlerin sorun oranı %20,4 ile ikinci sırada. Ancak modelde fotoğraf sayısı ve
+ açıklama uzunluğu neredeyse hiç katkı vermedi — yani bu hipotez şu an <strong>zayıf</strong>.</td>
+ <td>Yalnızca "tanıtıma uymuyor" etiketli siparişler alınıp ilan metinleriyle karşılaştırılması. Bu rapordaki
+ sınıflandırıcının bu kategorideki duyarlılığı %30 olduğu için önce etiketlemenin iyileştirilmesi gerekir.</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="kutu uyari">
+<span class="bas">Hiçbiri nedensellik iddiası değil</span>
+<p>Bu veri gözlemsel: müdahale yok, rastgeleleştirme yok. Geç teslim edilen siparişler, zamanında teslim
+edilenlerden başka birçok bakımdan da farklı (daha uzak, daha hacimli, farklı satıcı). Dolayısıyla "geç
+teslimat şikâyeti artırıyor" cümlesi bu veriyle <strong>kurulamaz</strong>; kurulabilecek cümle "geç
+teslim edilen siparişlerde şikâyet çok daha sık görülüyor". Aradaki fark, yukarıdaki testler yapılmadan
+kapanmaz.</p>
+</div>
+
+<hr class="ayrac">
+<h2 id="oneri">Öneriler</h2>
+
+<p>Her öneri, dokunduğu sipariş sayısıyla birlikte veriliyor; "iyi fikir" ile "ölçülebilir fikir"
+arasındaki fark bu.</p>
+
+<h3>1. Teslimat sürecinde: sözü küçült, haberi büyüt</h3>
+<ul>
+ <li><strong>Söz verilen tarihi kısaltmayın, sapmayı yönetin.</strong> Erken teslimatın şikâyeti
+ azaltmadığı, gecikmenin ise üçe katladığı görülüyor. Medyan söz 23 gün, medyan gerçekleşme 10 gün — yani
+ platform zaten geniş bir tampon koyuyor. Tamponu daraltmak cazip görünür ama bu veriye göre riskli:
+ kazanç yok, gecikme olasılığı artıyor.</li>
+ <li><strong>Gecikme tespit edilir edilmez proaktif bildirim.</strong> Hedef kitle net:
+ söz verilen tarihi geçmiş 6 532 sipariş. Bunların
+ 4 129'i sorunla sonuçlanmış. Yüzde onluk bir iyileşme bile yılda yüzlerce
+ şikâyet demek.</li>
+ <li><strong>Uzak eyaletlerde ayrı söz.</strong> Maranhão ve Pará gibi eyaletlerde oran São Paulo'nun
+ 1,7 katı. Aynı ülke geneli vaadini kullanmak, bu eyaletlerde sözün sistematik olarak tutulamaması
+ demek.</li>
+</ul>
+
+<h3>2. Kalite kontrolünde: satıcı bazlı, kategori bazlı değil</h3>
+<ul>
+ <li><strong>Satıcı karnesi eşiği.</strong> En az 50 siparişi olan satıcılarda üst çeyrek eşiği
+ %18,0. Bunun üzerindeki satıcılar için zorunlu inceleme başlatmak,
+ siparişlerin %5,7'ine dokunup sorunların
+ %10,9'ini kapsama alanına alır.</li>
+ <li><strong>Ürün düzeyinde kara liste.</strong> En az 20 siparişi olan 584
+ ürün içinde sorun oranı %60'ı aşan tekil ürünler var. Bunlar kategori ortalamasının içinde kayboluyor;
+ ürün bazlı bir eşik uygulaması çok daha hedefli.</li>
+ <li><strong>Çok satıcılı siparişlerde paket bilgisi.</strong> 1 274
+ sipariş birden fazla satıcıdan geliyor ve ayrı kargolarla ulaşıyor. "Siparişiniz 3 ayrı paket halinde
+ gelecek" bilgisi, eksik ürün şikâyetinin bir kısmını kaynağında keser.</li>
+</ul>
+
+<h3>3. Ürün açıklaması ve beden rehberinde</h3>
+<ul>
+ <li><strong>Beden sorunu bu veride küçük ama kör nokta.</strong> Beden/ölçü uyumsuzluğu nedenlerin
+ yalnızca %0,4'i. Sebebi muhtemelen veri setinin moda ağırlıklı olmaması. Moda
+ kategorisi olan bir perakendecide bu kalem ilk sıralarda beklenir; beden rehberi yatırımı oradaki veriyle
+ değerlendirilmeli, bu veriyle değil.</li>
+ <li><strong>Varyasyonlu ürünlerde seçim ekranı.</strong> "Eksik veya yanlış ürün" şikâyetleri ev tekstili
+ ve mobilyada yoğunlaşıyor — renk, ölçü ve adet varyasyonunun en çok olduğu kategoriler. Yorumlarda
+ tekrarlayan kalıp: "2 aldım, 1 geldi" ve "rengi farklı geldi". Sepette adet ve varyasyon teyidi
+ göstermek, doğrudan bu kalıbı hedefler.</li>
+ <li><strong>Kategorisiz ilanları kapatın.</strong> Kategorisi boş 1 414 siparişin sorun oranı
+ %20,4; genel ortalamanın üçte bir üzerinde. Kategori zorunluluğu en ucuz müdahalelerden biri.</li>
+</ul>
+
+<h3>4. Ölçümde: önce iade nedeni alanı açın</h3>
+<p>Bu raporun en büyük kısıtı, nedenlerin yorum metninden tahmin edilmesi. Yapılacak ilk iş analiz değil
+<strong>veri toplama</strong>: iade talebi akışına zorunlu, kapalı uçlu bir neden listesi koymak
+(hiç gelmedi / eksik / yanlış ürün / hasarlı / arızalı / tanıtıma uymuyor / beden / fikir değişikliği).
+O alan açıldığı gün bu raporun tahmine dayalı kısımlarının tamamı ölçüme dönüşür ve
+%43,5'lik "bilinmiyor" kovası kapanır.</p>
+
+<hr class="ayrac">
+<h2 id="sinir">Sınırlamalar</h2>
+
+<ol>
+ <li><strong>İade alanı yok, bu bir vekil ölçüm.</strong> Raporun hiçbir rakamı gerçek bir iade sisteminden
+ gelmiyor. "İade göstergesi" en iyi ihtimalle gerçek iadelerin bir alt kümesi: iade edip yorum yazmayan
+ müşteri görünmüyor. Siparişlerin %56,6'ı yorum metni içermiyor.</li>
+ <li><strong>Neden sınıflandırması eksik yakalıyor.</strong> Ayrı doğrulama örneğinde duyarlılık
+ %70,8. "Eksik/yanlış ürün" ve "tanıtıma uymuyor" kategorilerinde gerçek paylar
+ raporda görünenin üzerinde. Paylar alt sınır olarak okunmalı.</li>
+ <li><strong>Kanal alanı yok.</strong> Ödeme tipi ve coğrafya vekil olarak kullanıldı; bunlar gerçek
+ satış veya edinim kanalı değil.</li>
+ <li><strong>Kısmi iade ile tam iade ayrılamıyor.</strong> Veri, çok kalemli bir siparişin yalnızca bir
+ kaleminin sorunlu olduğunu göstermiyor. Bu yüzden bütün oranlar sipariş düzeyinde; kalem düzeyi iade
+ oranı bu veriyle hesaplanamaz.</li>
+ <li><strong>Dönem etkisi.</strong> Veri 2017–2018 Brezilya'sından. Sorun oranı dönem içinde %23,8
+ ile %11,3 arasında değişiyor ve 2018'in ikinci yarısında belirgin daha iyi. Tek bir ortalamayı
+ "bu platformun iade oranı" diye aktarmak yanıltıcı olur. Model de bu yüzden test döneminde riski fazla
+ tahmin ediyor.</li>
+ <li><strong>Kampanya dönemleri ayrıştırılmadı.</strong> 2017 Kasım (Black Friday) hem hacim hem gecikme
+ açısından aykırı bir ay. Ayrı modellenmesi gerekirdi; burada genel seride bırakıldı.</li>
+ <li><strong>Dil ve kültür.</strong> Kalıplar Portekizce yazıldı ve Brezilya müşterisinin ifade biçimine
+ göre ayarlandı. Başka bir dile veya pazara olduğu gibi taşınamaz.</li>
+ <li><strong>Korelasyon nedensellik değildir.</strong> Rapordaki hiçbir ilişki nedensel olarak yorumlanamaz.
+ Gözlemsel veride geç teslim edilen siparişler başka birçok bakımdan da farklıdır. Nedensel cevap için
+ "Doğrulama planı" bölümündeki testler gerekir.</li>
+ <li><strong>Pazaryeri verisi, perakendeci verisi değil.</strong> Olist'te ürünü satan ve gönderen
+ binlerce bağımsız satıcı var. Tek elden yönetilen bir e-ticaret operasyonunda satıcı değişkenliği
+ olmayacağı için buradaki en güçlü bulgu orada geçerli olmaz.</li>
+</ol>
+
+<div class="kutu iyi">
+<span class="bas">Tekrarlanabilirlik</span>
+<p>Analiz Python 3.13 ile yapıldı (pandas, NumPy, scikit-learn, SciPy). Bütün betiklerde rastgelelik
+sabitlendi; aynı veriyle aynı sayılar üretilir. Veri dosyaları iki bağımsız aynadan indirilip
+SHA-256 özetleriyle karşılaştırıldı, ikisi de birebir aynı çıktı. Doğrulama örneğinin elle verilen
+etiketleri <code>kod/03_dogrula.py</code> içinde açıkça yazılı, böylece ölçüm bağımsız olarak kontrol
+edilebilir.</p>
+</div>
+
+<p style="color:var(--tx3);font-size:13.5px;margin-top:26px">Veri seti: Olist &amp; André Sionek (2018).
+<em>Brazilian E-Commerce Public Dataset by Olist</em>, Kaggle, CC BY-NC-SA 4.0. Tutarlar Brezilya reali
+(BRL) cinsindendir ve enflasyon düzeltmesi yapılmamıştır.</p>
+
+</main>
+<footer><div class="sar">
+ Ürün İade ve İade Nedeni Analizi · Olist pazaryeri verisi · 99 092 sipariş ·
+ 5 Ocak 2017 – 31 Ağustos 2018<br>
+ Grafikler bu dosyanın içine gömülüdür; rapor internet bağlantısı olmadan açılır.
+</div></footer>
+</body>
+</html>

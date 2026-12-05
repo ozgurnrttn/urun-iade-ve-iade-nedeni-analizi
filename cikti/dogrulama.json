@@ -1,0 +1,99 @@
+{
+ "orneklem": 100,
+ "uyum": 0.71,
+ "kesinlik": 0.958,
+ "duyarlilik": 0.708,
+ "somut_atama": 71,
+ "kacirilan": 26,
+ "yanlis": 3,
+ "kategori": [
+  {
+   "kategori": "BEKLENTI",
+   "gercek_adet": 2,
+   "yakalanan": 2,
+   "duyarlilik": 100.0,
+   "atanan_adet": 2,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "EKSIK",
+   "gercek_adet": 22,
+   "yakalanan": 11,
+   "duyarlilik": 50.0,
+   "atanan_adet": 11,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "FATURA",
+   "gercek_adet": 2,
+   "yakalanan": 2,
+   "duyarlilik": 100.0,
+   "atanan_adet": 2,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "GEC",
+   "gercek_adet": 7,
+   "yakalanan": 6,
+   "duyarlilik": 85.7,
+   "atanan_adet": 6,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "HASAR",
+   "gercek_adet": 3,
+   "yakalanan": 1,
+   "duyarlilik": 33.3,
+   "atanan_adet": 1,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "HIZMET",
+   "gercek_adet": 1,
+   "yakalanan": 0,
+   "duyarlilik": 0.0,
+   "atanan_adet": 0,
+   "kesinlik": null
+  },
+  {
+   "kategori": "IPTAL",
+   "gercek_adet": 1,
+   "yakalanan": 1,
+   "duyarlilik": 100.0,
+   "atanan_adet": 1,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "KALITE",
+   "gercek_adet": 13,
+   "yakalanan": 9,
+   "duyarlilik": 69.2,
+   "atanan_adet": 10,
+   "kesinlik": 90.0
+  },
+  {
+   "kategori": "TANITIM",
+   "gercek_adet": 10,
+   "yakalanan": 3,
+   "duyarlilik": 30.0,
+   "atanan_adet": 3,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "TEDARIK",
+   "gercek_adet": 1,
+   "yakalanan": 1,
+   "duyarlilik": 100.0,
+   "atanan_adet": 1,
+   "kesinlik": 100.0
+  },
+  {
+   "kategori": "TESLIM",
+   "gercek_adet": 34,
+   "yakalanan": 32,
+   "duyarlilik": 94.1,
+   "atanan_adet": 34,
+   "kesinlik": 94.1
+  }
+ ]
+}
