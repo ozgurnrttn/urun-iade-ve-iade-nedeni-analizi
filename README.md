@@ -5,6 +5,19 @@ oranlarının ürün, kategori, satıcı, bölge, teslimat süresi ve dönem baz
 incelenmesi. Ana teslimat **`rapor.html`** — tek dosya, çevrimdışı açılır,
 grafikler gömülü SVG, mobil uyumlu.
 
+<!-- ozet -->
+## Özet
+
+| | |
+|---|---|
+| **Sorun** | Bir pazaryerinde iadelerin ürün kusurundan mı, teslimattan mı geldiğini ayırmak; çünkü ikisinin çözümü farklı ekiplerde. |
+| **Yaklaşım** | Olist'in 99.092 siparişinde iadeyi iki ayrı tanımla ölçtüm, müşteri yorumlarından nedenleri doğrulanmış bir sınıflandırıcıyla ayırdım ve aynı test döneminde iki risk modeli kurdum: biri sipariş anında, biri teslimattan sonra bilinenlerle. |
+| **Bulgu** | Sipariş anında bilinenler riski zayıf açıklıyor (AUC 0,637), teslimat eklenince 0,749'a çıkıyor. En sık neden ürün kusuru değil, “teslim edilmedi”. En kötü 10 satıcı, siparişlerin %5,7'siyle sorunların %10,9'unu üretiyor. |
+| **Önerilen aksiyon** | İade azaltma işini ürün sayfasında değil lojistikte ve satıcı denetiminde aramak: denetimi en yoğun sorunlu satıcılara odaklamak, sipariş anı modeliyle en riskli %10'u işaretlemek ve her önlemi deney olarak ölçmek. |
+
+Ayrıntılı anlatım: [ozgurnurettinozturk.com/urun-iade-ve-iade-nedeni-analizi](https://ozgurnurettinozturk.com/urun-iade-ve-iade-nedeni-analizi)
+<!-- /ozet -->
+
 ## Veri
 
 | | |
